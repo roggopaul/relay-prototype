@@ -326,6 +326,10 @@ dialog.book[open]{animation:pop .32s cubic-bezier(.2,.7,.2,1)}
 .reply.me{border-radius:16px 16px 0 16px;background:linear-gradient(180deg,#C1B1FC -12.33%,#FBF9F6 147.95%);color:var(--navy)}
 
 
+/* Entrance motion: fade + rise, ease-out, once per view (resets when the element leaves) */
+.rv{opacity:0;transform:translateY(var(--ry,24px)) scale(var(--rs,1));transition:opacity .6s cubic-bezier(.2,.7,.2,1) var(--rd,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--rd,0ms)}
+.rv.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 /* Rapid IDIs */
 .rapid{background:var(--navy);color:var(--paper)}
 .rapid .in{height:1068px}
@@ -423,26 +427,26 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
 
 <section class="what" id="what" aria-labelledby="what-h">
   <div class="in">
-    <h2 class="h96" id="what-h">What we do</h2>
+    <h2 class="h96" id="what-h" data-rv style="--ry:16px">What we do</h2>
     <p class="intro">We find out what Canadians really think, test it until it holds, and brief the people who decide in plain language. Every project runs the same way, so you always know where an answer came from.</p>
     <p class="note13 aside">Keep scrolling.<br>The proof is coming.</p>
     <div class="svcs">
       <div class="svc"><a class="hit" href="#por" style="left:-6px;top:0;width:302px;height:580px" aria-label="Survey Research"></a>
-        <div class="obj" style="left:-6px;top:17px;width:278px;height:278px"><img src="img/v1/tally.png" alt="A pewter tally counter"></div>
+        <div class="obj" data-rv style="--rd:120ms;left:-6px;top:17px;width:278px;height:278px"><img src="img/v1/tally.png" alt="A pewter tally counter"></div>
         <img class="hov" src="img/v1/hover1.svg" alt="" style="left:-19px;top:8px">
-        <div class="txt" style="left:0"><span class="n24">01</span><h3>Survey Research</h3><p>Bilingual surveys, polls and interviews with verified respondents, built to hold up when someone pushes back.</p></div></div>
+        <div class="txt" data-rv style="--rd:180ms;left:0"><span class="n24">01</span><h3>Survey Research</h3><p>Bilingual surveys, polls and interviews with verified respondents, built to hold up when someone pushes back.</p></div></div>
       <div class="svc"><a class="hit" href="#snapshot" style="left:324px;top:0;width:302px;height:580px" aria-label="Text Snapshot"></a>
-        <div class="obj" style="left:296px;top:0;width:306px;height:306px"><img src="img/v1/flipphone.png" alt="A pewter flip phone"></div>
+        <div class="obj" data-rv style="--rd:200ms;left:296px;top:0;width:306px;height:306px"><img src="img/v1/flipphone.png" alt="A pewter flip phone"></div>
         <img class="hov" src="img/v1/hover2.svg" alt="" style="left:310px;top:8px">
-        <div class="txt" style="left:330px"><span class="n24">02</span><h3 style="width:290px">Text Snapshot</h3><p>Hundreds of one-on-one text interviews at once, so you hear why people think what they think.</p></div></div>
+        <div class="txt" data-rv style="--rd:260ms;left:330px"><span class="n24">02</span><h3 style="width:290px">Text Snapshot</h3><p>Hundreds of one-on-one text interviews at once, so you hear why people think what they think.</p></div></div>
       <div class="svc"><a class="hit" href="#rapid" style="left:654px;top:0;width:302px;height:580px" aria-label="Rapid IDIs"></a>
-        <div class="obj" style="left:652px;top:49px;width:238px;height:238px"><img src="img/v1/camera.png" alt="A pewter film camera"></div>
+        <div class="obj" data-rv style="--rd:280ms;left:652px;top:49px;width:238px;height:238px"><img src="img/v1/camera.png" alt="A pewter film camera"></div>
         <img class="hov" src="img/v1/hover1.svg" alt="" style="left:607px;top:8px">
-        <div class="txt" style="left:660px"><span class="n24">03</span><h3>Rapid IDIs</h3><p>One-on-one video interviews, so you see how people react, not just what they say.</p></div></div>
+        <div class="txt" data-rv style="--rd:340ms;left:660px"><span class="n24">03</span><h3>Rapid IDIs</h3><p>One-on-one video interviews, so you see how people react, not just what they say.</p></div></div>
       <div class="svc"><a class="hit" href="#research" style="left:984px;top:0;width:302px;height:580px" aria-label="Reports and Briefings"></a>
-        <div class="obj" style="left:934px;top:6px;width:293px;height:293px"><img src="img/v1/reports.png" alt="A stack of reports in a folder, with pie charts"></div>
+        <div class="obj" data-rv style="--rd:360ms;left:934px;top:6px;width:293px;height:293px"><img src="img/v1/reports.png" alt="A stack of reports in a folder, with pie charts"></div>
         <img class="hov" src="img/v1/hover3.svg" alt="" style="left:917px;top:8px">
-        <div class="txt" style="left:990px"><span class="n24">04</span><h3 style="width:290px">Reports <b>+</b> Briefings</h3><p>Clear, sourced reports and in-person briefings that turn what Canadians told us into decisions.</p></div></div>
+        <div class="txt" data-rv style="--rd:420ms;left:990px"><span class="n24">04</span><h3 style="width:290px">Reports <b>+</b> Briefings</h3><p>Clear, sourced reports and in-person briefings that turn what Canadians told us into decisions.</p></div></div>
     </div>
   </div>
   <div class="logos" aria-label="Featured in"><div class="lt" id="lt"></div></div>
@@ -450,7 +454,7 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
 
 <section class="who" id="who" aria-labelledby="who-h">
   <div class="in">
-    <h2 class="h96" id="who-h">Who we partner with</h2>
+    <h2 class="h96" id="who-h" data-rv style="--ry:16px">Who we partner with</h2>
     <p class="note13 aside">Teams making decisions that affect Canadians.</p>
     <ul class="rows" id="rows"></ul>
   </div>
@@ -488,7 +492,7 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
 <section class="dq" id="por" aria-labelledby="dq-h">
   <div class="in">
     <p class="note13 lab">Research you can defend in the room.</p>
-    <h2 class="h96" id="dq-h">Survey Research</h2>
+    <h2 class="h96" id="dq-h" data-rv style="--ry:16px">Survey Research</h2>
     <p class="body">Every finding has to hold up when someone pushes back. We do no party work, verify every respondent, field in English and French, and publish our methods with every finding.</p>
     <div class="pillars"><div><b>Nonpartisan</b><span>By design</span></div><div><b>Real people</b><span>Checked</span></div><div><b>Bilingual</b><span>EN + FR</span></div><div><b>Open methods</b><span>Published</span></div></div>
   </div>
@@ -557,7 +561,7 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
       <div class="panel" style="left:4320px">
         <div class="cnt"><span class="n24">04</span><span>/ 05</span></div>
         <p class="lab">AI-powered analysis</p><h3>Patterns<br>surface.</h3>
-        <p class="ds" style="width:397px">Every conversation becomes one transcript, analysed for themes, emotional drivers, disagreement and differences between audiences.</p>
+        <p class="ds" style="width:268px">Every conversation becomes one transcript, analysed for themes, emotional drivers, disagreement and differences between audiences.</p>
         <div class="phone" aria-label="Phone: replies coming in live">
           <p class="ph-s" style="left:28.43px;top:37.91px">LIVE</p><p class="ph-s" style="left:254.68px;top:37.91px">WAVE 03</p>
           <div class="gauge"><svg width="202" height="202" viewBox="0 0 202 202" aria-hidden="true"><circle class="gm" cx="100.69" cy="100.69" r="96.66" fill="none" stroke="#E578D6" stroke-width="8.06" stroke-dasharray="0 100" pathLength="100" transform="rotate(-90 100.69 100.69)"/></svg></div>
@@ -595,7 +599,7 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
 <section class="big" id="big" aria-labelledby="big-h">
   <div class="in">
     <p class="lab">Human-led research design</p>
-    <h2 id="big-h">Text<br>Snapshot.</h2>
+    <h2 id="big-h" data-rv style="--ry:16px">Text<br>Snapshot.</h2>
     <p class="ds">Hundreds of answers become one picture: what’s shared, and what divides.</p>
     <a class="btn pink" href="#book" data-book>Plan a Text Snapshot →</a>
     <div class="chart" id="chart" role="img" aria-label="Sample chart: better lighting 46%, more people around 31%, busier streets 14%, something else 9%">
@@ -614,17 +618,17 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
 
 <section class="rapid" id="rapid" aria-labelledby="rapid-h">
   <div class="in">
-    <h2 class="h96" id="rapid-h">Rapid IDIs</h2>
-    <div class="vid" role="img" aria-label="Video placeholder for a Rapid IDI interview clip">
+    <h2 class="h96" id="rapid-h" data-rv style="--ry:16px">Rapid IDIs</h2>
+    <div class="vid" data-rv style="--ry:16px;--rs:.97;--rd:120ms" role="img" aria-label="Video placeholder for a Rapid IDI interview clip">
       <span class="play" aria-hidden="true"><svg width="28" height="32" viewBox="0 0 28 32"><path d="M0 0 28 16 0 32z" fill="#0E2545"/></svg></span>
       <span class="vcap">Video placeholder · a real Rapid IDI clip, with the participant’s consent</span>
     </div>
-    <p class="rh">See how people react, not just what they say.</p>
-    <p class="rb2">One-on-one video interviews with the people you need to hear from, in English or French. We watch the reaction, then brief you on what it means.</p>
+    <p class="rh" data-rv style="--rd:260ms">See how people react, not just what they say.</p>
+    <p class="rb2" data-rv style="--rd:340ms">One-on-one video interviews with the people you need to hear from, in English or French. We watch the reaction, then brief you on what it means.</p>
   </div>
 </section>
 
-<section class="rb" id="research" aria-labelledby="r-h"><div class="in"><h2 class="h96" id="r-h">Reports + Briefings</h2></div></section>
+<section class="rb" id="research" aria-labelledby="r-h"><div class="in"><h2 class="h96" id="r-h" data-rv style="--ry:16px">Reports + Briefings</h2></div></section>
 
 <section class="story" aria-label="Latest from Kyla">
   <div class="in">
@@ -692,6 +696,11 @@ addEventListener('scroll',onProg,{passive:true}); onProg();
 const nav=document.querySelector('nav'); let lastY=scrollY;
 addEventListener('scroll',()=>{const y=scrollY; if(Math.abs(y-lastY)<4) return; nav.classList.toggle('hide', y>lastY && y>120 && !document.querySelector('dialog[open]')); lastY=y;},{passive:true});
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>nav.classList.add('hide'),50)));
+
+// entrance motion for [data-rv]
+{const els=[...document.querySelectorAll('[data-rv]')]; els.forEach(e=>e.classList.add('rv'));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('vis'); else if(e.boundingClientRect.top>0||e.boundingClientRect.bottom<0) e.target.classList.remove('vis'); }),{threshold:.15});
+ els.forEach(e=>io.observe(e));}
 
 // What we do: hover circle sits over the object, on multiply; click goes to the section
 document.querySelectorAll('.svc').forEach(s=>{
