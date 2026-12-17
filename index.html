@@ -284,8 +284,13 @@ dialog.book[open]{animation:pop .32s cubic-bezier(.2,.7,.2,1)}
 .phone .sk.a{transform:scaleX(0)}.panel.on .phone .sk.a{transform:scaleX(1)}
 .gauge{left:65.15px;top:118.46px;width:201.4px;height:201.4px}
 
-.wave{left:25.5px;top:422px;width:272px;height:58px;clip-path:inset(-8px 100% -8px -4px);transition:clip-path 1.4s cubic-bezier(.4,0,.2,1) 1.1s}
+.wave{left:25.5px;top:422px;width:272px;height:58px;clip-path:inset(-8px 100% -8px -4px);transition:clip-path 1.4s cubic-bezier(.4,0,.2,1) 2.45s}
 .panel.on .wave{clip-path:inset(-8px -4px -8px -4px)}
+/* Hundreds talking: the first question is already there; Sam types, answers, the next question lands, Sam starts typing again */
+.typing.t1{opacity:0}
+.panel.on .typing.t1{animation:typeOnce 1.25s ease both .65s}
+@keyframes typeOnce{0%{opacity:0;transform:translateY(8px)}18%{opacity:1;transform:none}80%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel.on .typing.t1{animation:none}}
 .typing{right:28.8px;top:388px;display:flex;gap:4px;padding:12px 14px;border-radius:16px 16px 0 16px;background:#E9E4F7}
 .typing i{width:6px;height:6px;border-radius:3px;background:#765FCB;animation:blink 1.2s infinite}
 .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
@@ -310,7 +315,7 @@ dialog.book[open]{animation:pop .32s cubic-bezier(.2,.7,.2,1)}
 .chart .fl.p{background:linear-gradient(90deg,#E5DED6,#B347C2)}
 .chart .pc{position:absolute;font:600 16px var(--ui);letter-spacing:-.02em;opacity:0;transition:opacity .3s;transition-delay:calc(var(--i)*350ms + 750ms)}
 .chart.in .fl{width:var(--w)}.chart.in .pc{opacity:1}
-.reply{position:absolute;height:46px;padding:10.66px 14.22px;font:300 15px var(--serif);white-space:nowrap;border-radius:16px 16px 16px 0;background:linear-gradient(180deg,#0E2545,#4B607E);color:var(--paper);opacity:0;transform-origin:0 0;transform:translate(var(--sx,0),var(--sy,0)) scale(1.2255);transition:opacity .45s ease,transform 1.1s cubic-bezier(.65,0,.25,1)}
+.reply{position:absolute;height:46px;padding:10.66px 14.22px;font:300 15px var(--serif);white-space:nowrap;border-radius:16px 16px 16px 0;background:linear-gradient(180deg,#0E2545,#4B607E);color:var(--paper);opacity:0;transform-origin:0 0;transform:translate(var(--sx,0),var(--sy,0)) scale(1.2255);transition:opacity .45s ease,transform 1.2s cubic-bezier(.85,0,.1,1)}
 .big.stack .reply{opacity:1;transition-delay:calc(var(--s)*160ms)}
 .big.spread .reply{opacity:1;transform:none;transition-delay:calc(var(--i)*90ms)}
 .reply.me{border-radius:16px 16px 0 16px;background:linear-gradient(180deg,#C1B1FC -12.33%,#FBF9F6 147.95%);color:var(--navy)}
@@ -520,10 +525,11 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
         <p class="ds" style="width:278px">Hundreds of text interviews run at once. AI checks quality and adapts the follow-ups in real time.</p>
         <div class="phone" aria-label="Phone: a text conversation">
           <p class="ph-s" style="left:28.43px;top:37.91px;white-space:pre">TODAY  ·  6:42 PM</p>
-          <div class="bub a" style="top:118.46px;--d:0">Thanks, Sam. What would make it feel safer?</div>
-          <div class="bub me a" style="top:208.48px;--d:3">Better lighting on King St, and more people around after 8.</div>
-          <div class="bub a" style="top:298.51px;--d:6">Got it. Last one: would you go to a free evening event downtown?</div>
-          <div class="typing a" style="--d:9"><i></i><i></i><i></i></div>
+          <div class="bub" style="top:118.46px">Thanks, Sam. What would make it feel safer?</div>
+          <div class="typing t1" style="top:221px"><i></i><i></i><i></i></div>
+          <div class="bub me a" style="top:208.48px;--d:10">Better lighting on King St, and more people around after 8.</div>
+          <div class="bub a" style="top:298.51px;--d:17">Got it. Last one: would you go to a free evening event downtown?</div>
+          <div class="typing a" style="--d:24"><i></i><i></i><i></i></div>
           <p class="ph-s" style="left:28.43px;top:610.05px">Your answers are anonymous</p>
         </div>
         <div class="o" style="left:269.7px;top:39.7px;width:770px;height:770px;transform:rotate(-22.97deg)"><img src="img/v1/handset.png" alt="A telephone handset"></div>
@@ -536,10 +542,10 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
           <p class="ph-s" style="left:28.43px;top:37.91px">LIVE</p><p class="ph-s" style="left:254.68px;top:37.91px">WAVE 03</p>
           <div class="gauge"><svg width="202" height="202" viewBox="0 0 202 202" aria-hidden="true"><circle class="gm" cx="100.69" cy="100.69" r="96.66" fill="none" stroke="#E578D6" stroke-width="8.06" stroke-dasharray="0 100" pathLength="100" transform="rotate(-90 100.69 100.69)"/></svg></div>
           <div style="left:103px;top:184.5px;width:125.5px;text-align:center"><p style="margin:0;font:600 40px/1 var(--ui);letter-spacing:-.04em" id="count">1,204</p><p class="ph-s" style="margin:2px 0 0">replies of 1,500</p></div>
-          <p class="a" style="left:28.43px;top:379px;font:300 13.6px var(--serif);letter-spacing:-.02em;--d:2">Sentiment this week</p>
+          <p class="a" style="left:28.43px;top:379px;font:300 13.6px var(--serif);letter-spacing:-.02em;--d:14">Sentiment this week</p>
           <div class="wave"><img src="img/v1/wave.svg" alt="" width="274" height="52" style="width:270.5px;height:auto"></div>
           <p class="ph-s" style="left:28.43px;top:491.6px">MON</p><p class="ph-s" style="left:278.4px;top:491.6px">SUN</p>
-          <p class="a" style="left:28.43px;top:580.4px;font:300 12px/1.4 var(--serif);letter-spacing:-.02em;--d:6">Top theme: lighting</p>
+          <p class="a" style="left:28.43px;top:580.4px;font:300 12px/1.4 var(--serif);letter-spacing:-.02em;--d:24">Top theme: lighting</p>
           <p class="ph-s" style="left:28.43px;top:610.05px">Updated 2 min ago</p>
         </div>
         <div class="o" style="left:226px;top:83px;width:748px;height:748px"><img src="img/v1/microscope.png" alt="A microscope"></div>
@@ -732,10 +738,10 @@ function onSnap(){
   const vis=r.top<innerHeight*.7 && r.bottom>innerHeight*.3;
   const step=Math.min(4,Math.round(p*4));
   panels.forEach((el,k)=>{ if(vis && k<=step) el.classList.add('on'); });
-  if(vis && step>=3 && !counted){counted=true; countUp();}
+  
   if(r.bottom<0 || r.top>innerHeight){ panels.forEach(el=>el.classList.remove('on')); counted=false; }
 }
-function countUp(){const el=$('#count'); if(reduce) return; const t0=performance.now(); const f=t=>{const k=Math.min(1,(t-t0)/1400); el.textContent=Math.round(600+604*(1-Math.pow(1-k,3))).toLocaleString('en-CA'); if(k<1) requestAnimationFrame(f);}; requestAnimationFrame(f);}
+function countUp(){} // the count now runs with the ring (see the gauge script)
 addEventListener('scroll',onSnap,{passive:true}); addEventListener('resize',sizeSnap); sizeSnap();
 
 // Big Picture: bars grow and replies drift in when the section scrolls into view
@@ -750,7 +756,7 @@ new IntersectionObserver(es=>es.forEach(e=>{
   if(e.intersectionRatio>=.4){ if(big.classList.contains('stack')||big.classList.contains('spread')) return;
     if(reduce){big.classList.add('spread'); chart.classList.add('in'); return;}
     big.classList.add('stack');
-    bt=[setTimeout(()=>big.classList.add('spread'),1500), setTimeout(()=>chart.classList.add('in'),2400)];
+    bt=[setTimeout(()=>big.classList.add('spread'),1500), setTimeout(()=>chart.classList.add("in"),2900)];
   } else if(!e.isIntersecting && !reduce){ bt.forEach(clearTimeout); big.classList.remove('stack','spread'); chart.classList.remove('in'); }
 }),{threshold:[0,.4]}).observe(big);
 
@@ -784,11 +790,12 @@ $('#cookie-open').addEventListener('click',e=>{e.preventDefault(); openCk();});
 (()=>{ const gm=document.querySelector('.gauge .gm'); if(!gm) return; const pan=gm.closest('.panel'); let raf=0, state=false;
   const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   const da=p=>`${(p*.8).toFixed(2)} 100`; // clockwise from 12 o'clock, ending where the ring ends (80%)
-  const set=p=>gm.setAttribute('stroke-dasharray',da(+p.toFixed(2)));
+  const set=p=>gm.setAttribute('stroke-dasharray',da(+p.toFixed(2))); const cnt=document.getElementById('count');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !pan.classList.contains('on')) cnt.textContent='0';
   function run(){ cancelAnimationFrame(raf); const t0=performance.now()+800;
-    const f=now=>{ const k=Math.min(1,Math.max(0,(now-t0)/1600)); set(100*ease(k)); if(k<1) raf=requestAnimationFrame(f); }; raf=requestAnimationFrame(f); }
+    const f=now=>{ const k=Math.min(1,Math.max(0,(now-t0)/1600)); const e=ease(k); set(100*e); cnt.textContent=Math.round(1204*e).toLocaleString('en-CA'); if(k<1) raf=requestAnimationFrame(f); }; raf=requestAnimationFrame(f); }
   new MutationObserver(()=>{ const on=pan.classList.contains('on'); if(on===state) return; state=on;
-    if(on) run(); else { cancelAnimationFrame(raf); set(0); } }).observe(pan,{attributes:true,attributeFilter:['class']});
+    if(on) run(); else { cancelAnimationFrame(raf); set(0); cnt.textContent='0'; } }).observe(pan,{attributes:true,attributeFilter:['class']});
   if(pan.classList.contains('on')){ state=true; run(); } })();
 </script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
