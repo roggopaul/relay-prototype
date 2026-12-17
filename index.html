@@ -318,14 +318,19 @@ dialog.book[open]{animation:pop .32s cubic-bezier(.2,.7,.2,1)}
 .rb .in{height:256px}.rb h2{position:absolute;left:80px;top:107px;white-space:nowrap}
 .story{background:var(--paper)}
 .story .in{height:900px}
-.feature{position:absolute;left:80px;top:0;width:1280px;display:flex;flex-direction:column;gap:32px;text-decoration:none}
-.feature .ph{width:1280px;height:600px;border-radius:24px;overflow:hidden}
+.feature{position:absolute;left:80px;top:0;width:1280px;display:flex;flex-direction:column;gap:32px;color:var(--navy)}
+.feature .ph{display:block;width:1280px;height:600px;border-radius:24px;overflow:hidden}
 .feature .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .feature:hover .ph img{transform:scale(1.02)}
-.feature h3{margin:0;width:671px;font:600 48px/1.15 var(--ui);letter-spacing:-.04em}
-.feature h3 .arr{color:var(--orchid);display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-.feature:hover h3 .arr{transform:translateX(8px)}
-.feature p{margin:0;width:619px;font:300 24px var(--serif)}
+.f-row{display:flex;justify-content:space-between;align-items:flex-start;width:100%}
+.f-tx{width:1065px;display:flex;flex-direction:column;gap:16px}
+.feature h3{margin:0;font:600 48px/1.15 var(--ui);letter-spacing:-.04em}
+.feature h3 a{color:inherit;text-decoration:none}
+.feature h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.feature p{margin:0;font:300 24px var(--serif);white-space:nowrap}
+.f-go{flex:none;width:170px;height:44px;border-radius:999px;background:var(--navy);color:var(--paper);display:grid;place-items:center;font:600 15px var(--ui);text-decoration:none;white-space:pre;transition:background .2s,color .2s}
+.f-go:hover{background:var(--orchid);color:var(--navy)}
+.f-go:focus-visible,.feature h3 a:focus-visible{outline:2px solid var(--orchid);outline-offset:3px}
 .research{background:#fff;overflow:hidden;position:relative}
 .research .in{height:876px}
 .chips{position:absolute;left:80px;top:50px;display:flex;gap:14px}
@@ -582,11 +587,16 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
 
 <section class="story" aria-label="Latest from Kyla">
   <div class="in">
-    <a class="feature" href="https://relaywithkyla.substack.com/p/not-ready-to-make-nice-the-canada" target="_blank" rel="noopener">
-      <div class="ph"><img src="img/v1/bridge.jpg" alt="The Ambassador Bridge between Windsor and Detroit"></div>
-      <h3>Not ready to make nice: the Canada-US relationship&nbsp; <span class="arr" aria-hidden="true">→</span></h3>
-      <p>If you’re waiting for “normal,” you’ll be waiting a while.&nbsp; ·&nbsp; Kyla Ronellenfitsch · Oct 5 · Latest on Substack</p>
-    </a>
+    <div class="feature">
+      <a class="ph" href="https://relaywithkyla.substack.com/p/not-ready-to-make-nice-the-canada" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/v1/bridge.jpg" alt=""></a>
+      <div class="f-row">
+        <div class="f-tx">
+          <h3><a href="https://relaywithkyla.substack.com/p/not-ready-to-make-nice-the-canada" target="_blank" rel="noopener">Not ready to make nice: the Canada-US relationship</a></h3>
+          <p>If you’re waiting for “normal,” you’ll be waiting a while.</p>
+        </div>
+        <a class="f-go" href="https://relaywithkyla.substack.com/p/not-ready-to-make-nice-the-canada" target="_blank" rel="noopener">Read the post&nbsp; →</a>
+      </div>
+    </div>
   </div>
 </section>
 
