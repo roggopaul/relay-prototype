@@ -35,8 +35,8 @@ section{scroll-margin-top:88px}
 nav{position:sticky;top:0;z-index:40;background:var(--navy);height:calc(88px*var(--z));border-bottom:1px solid rgba(14,37,69,.08);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 nav.hide{transform:translateY(-100%)}
 nav .in{display:flex;align-items:center;justify-content:space-between;height:88px;padding:0 80px}
-nav .links{display:flex;gap:36px;width:460px;font:500 15px var(--ui);color:var(--paper)}
-nav .links a{text-decoration:none;transition:color .2s}nav .links a:hover{color:var(--orchid)}
+nav .links{display:flex;gap:36px;width:460px;white-space:nowrap;flex-shrink:0;font:500 15px var(--ui);color:var(--paper)}
+nav .links a{flex-shrink:0;text-decoration:none;transition:color .2s}nav .links a:hover{color:var(--orchid)}
 nav .right{display:flex;align-items:center;gap:20px}
 nav .lang{font:500 15px var(--ui);color:var(--slate)}
 nav .btn{width:205px}
@@ -52,7 +52,7 @@ html{background:var(--orchid);overflow-x:auto}body{width:var(--pw);margin:0 auto
 <nav aria-label="Main">
   <div class="in">
     <a href="#top" aria-label="Relay home"><svg width="101" height="36" viewBox="0 0 101 36" fill="none" aria-hidden="true"><path d="M0 0H50.22L48.42 2.16H2.16V33.84H50.22L48.42 36H0V0Z" fill="#FBF9F6"/><path d="M52.3781 0H100.798V36H50.5781L52.3781 33.84H98.6381V2.16H50.5781L52.3781 0Z" fill="#FBF9F6"/><path d="M14.2404 26.14V10.012H19.9313C21.0372 10.012 22.0126 10.227 22.8574 10.6571C23.7022 11.0872 24.3627 11.6862 24.8388 12.4542C25.315 13.2069 25.5531 14.0824 25.5531 15.0808C25.5531 16.1406 25.2612 17.0776 24.6776 17.8917C24.0939 18.6904 23.3259 19.2818 22.3736 19.6658L26.1982 26.14H23.18L19.724 20.1726C19.6318 20.188 19.532 20.1957 19.4244 20.1957C19.3323 20.1957 19.2324 20.1957 19.1249 20.1957H16.9131V26.14H14.2404ZM16.9131 17.7304H20.0465C20.5688 17.7304 21.0296 17.6152 21.4289 17.3848C21.8436 17.1544 22.1739 16.8395 22.4196 16.4402C22.6808 16.0408 22.8113 15.5877 22.8113 15.0808C22.8113 14.3128 22.5348 13.683 21.9819 13.1915C21.4289 12.7 20.7147 12.4542 19.8392 12.4542H16.9131V17.7304ZM30.2928 26.14V10.012H40.2231V12.4542H32.9655V16.7397H39.3706V19.1358H32.9655V23.6978H40.2922V26.14H30.2928ZM45.2652 26.14V10.012H47.9379V23.6978H55.2416V26.14H45.2652ZM57.1602 26.14L63.5883 10.012H66.4223L72.8735 26.14H70.0395L68.4498 22.1771H61.5608L59.9941 26.14H57.1602ZM62.4594 19.804H67.5512L65.0168 13.3528L62.4594 19.804ZM79.7815 26.14V19.3662L74.0445 10.012H77.1089L81.1178 16.6706L85.1268 10.012H88.1911L82.4541 19.3432V26.14H79.7815Z" fill="#FBF9F6"/></svg></a>
-    <div class="links"><a href="#what">About</a><a href="#por">Public Opinion</a><a href="#snapshot">Text Snapshot</a><a href="#research">Research</a></div>
+    <div class="links"><a href="#what">About</a><a href="#por">Survey Research</a><a href="#snapshot">Text Snapshot</a><a href="#rapid">Rapid IDIs</a><a href="#research">Articles</a></div>
     <div class="right"><span class="lang">EN · FR</span><a class="btn pink" href="#book" data-book>Book a Call</a></div>
   </div>
 </nav>
@@ -123,7 +123,7 @@ h1 .l1{white-space:nowrap}
 .what h2{position:absolute;left:92px;top:120px}
 .what .intro{position:absolute;left:92px;top:238px;width:942px;margin:0;font:300 32px/1.3 var(--serif);letter-spacing:-.02em}
 .what .aside{position:absolute;left:1157px;top:172px}
-.svcs{position:absolute;left:76px;top:434px;width:958px;height:580px}
+.svcs{position:absolute;left:76px;top:434px;width:1280px;height:580px}
 .svc{position:absolute;inset:0;pointer-events:none}
 .svc a{pointer-events:auto;position:absolute;text-decoration:none;color:inherit}
 .svc .hit{display:block}
@@ -242,6 +242,7 @@ dialog.book[open]{animation:pop .32s cubic-bezier(.2,.7,.2,1)}
 .snap .pin{position:sticky;top:0;height:100vh;overflow:hidden}
 .snap .stage{position:absolute;left:0;top:50%;width:7200px;height:1000px;transform-origin:0 50%}
 .panel{position:absolute;top:0;width:1440px;height:1000px}
+.snap-h{position:absolute;left:54px;top:0;margin:0;color:var(--navy)}
 .panel .cnt{position:absolute;left:80px;top:120px;display:flex;gap:0}
 .panel .cnt span+span{font:500 13px var(--ui);color:rgba(14,37,69,.45);margin-left:2px;padding-top:6px}
 .panel .lab{position:absolute;left:80px;top:280px;font:500 13px var(--ui);color:rgba(14,37,69,.6);margin:0;white-space:nowrap}
@@ -323,6 +324,17 @@ dialog.book[open]{animation:pop .32s cubic-bezier(.2,.7,.2,1)}
 .reply.me{border-radius:16px 16px 0 16px;background:linear-gradient(180deg,#C1B1FC -12.33%,#FBF9F6 147.95%);color:var(--navy)}
 
 
+/* Rapid IDIs */
+.rapid{background:var(--navy);color:var(--paper)}
+.rapid .in{height:1068px}
+.rapid h2{position:absolute;left:80px;top:107px;margin:0}
+.rapid .vid{position:absolute;left:80px;top:256px;width:1280px;height:600px;border-radius:20px;background:#C1B1FC}
+.rapid .play{position:absolute;left:596px;top:256px;width:88px;height:88px;border-radius:50%;background:var(--paper);display:grid;place-items:center;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.rapid .play svg{margin-left:6px}
+.rapid .vid:hover .play{transform:scale(1.08)}
+.rapid .vcap{position:absolute;left:32px;top:560px;font:600 13px var(--ui);color:var(--paper);opacity:.8}
+.rapid .rh{position:absolute;left:80px;top:888px;width:600px;margin:0;font:600 48px/1.25 var(--ui);letter-spacing:-.04em;text-wrap:balance}
+.rapid .rb2{position:absolute;left:740px;top:888px;width:620px;margin:0;font:300 24px/1.42 var(--serif);letter-spacing:-.02em}
 /* Reports + Briefings */
 .rb{background:var(--paper)}
 .rb .in{height:256px}.rb h2{position:absolute;left:80px;top:107px;white-space:nowrap}
@@ -413,18 +425,22 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
     <p class="intro">We find out what Canadians really think, test it until it holds, and brief the people who decide in plain language. Every project runs the same way, so you always know where an answer came from.</p>
     <p class="note13 aside">Keep scrolling.<br>The proof is coming.</p>
     <div class="svcs">
-      <div class="svc"><a class="hit" href="#por" style="left:-6px;top:0;width:302px;height:580px" aria-label="Public Opinion Research"></a>
+      <div class="svc"><a class="hit" href="#por" style="left:-6px;top:0;width:302px;height:580px" aria-label="Survey Research"></a>
         <div class="obj" style="left:-6px;top:17px;width:278px;height:278px"><img src="img/v1/tally.png" alt="A pewter tally counter"></div>
-        <img class="hov" src="img/v1/hover1.svg" alt="" style="left:-31px;top:-8px">
-        <div class="txt" style="left:0"><div class="rule"></div><span class="n24">01</span><h3>Public Opinion Research</h3><p>Bilingual surveys, polls and interviews with verified respondents, built to hold up when someone pushes back.</p></div></div>
-      <div class="svc"><a class="hit" href="#snapshot" style="left:334px;top:0;width:302px;height:580px" aria-label="Text Snapshot"></a>
+        <img class="hov" src="img/v1/hover1.svg" alt="" style="left:-19px;top:8px">
+        <div class="txt" style="left:0"><span class="n24">01</span><h3>Survey Research</h3><p>Bilingual surveys, polls and interviews with verified respondents, built to hold up when someone pushes back.</p></div></div>
+      <div class="svc"><a class="hit" href="#snapshot" style="left:324px;top:0;width:302px;height:580px" aria-label="Text Snapshot"></a>
         <div class="obj" style="left:296px;top:0;width:306px;height:306px"><img src="img/v1/flipphone.png" alt="A pewter flip phone"></div>
-        <img class="hov" src="img/v1/hover2.svg" alt="" style="left:288px;top:-1px">
-        <div class="txt" style="left:334px"><div class="rule"></div><span class="n24">02</span><h3>Text<br>Snapshot</h3><p>Hundreds of one-on-one text interviews at once, so you hear why people think what they think.</p></div></div>
-      <div class="svc"><a class="hit" href="#research" style="left:668px;top:0;width:302px;height:580px" aria-label="Reports and Briefings"></a>
-        <div class="obj" style="left:655px;top:6px;width:293px;height:293px"><img src="img/v1/reports.png" alt="A stack of reports in a folder, with pie charts"></div>
-        <img class="hov" src="img/v1/hover3.svg" alt="" style="left:649px;top:17px">
-        <div class="txt" style="left:668px"><div class="rule"></div><span class="n24">03</span><h3>Reports <b>+</b><br>Briefings</h3><p>Clear, sourced reports and in-person briefings that turn what Canadians told us into decisions.</p></div></div>
+        <img class="hov" src="img/v1/hover2.svg" alt="" style="left:310px;top:8px">
+        <div class="txt" style="left:330px"><span class="n24">02</span><h3 style="width:290px">Text Snapshot</h3><p>Hundreds of one-on-one text interviews at once, so you hear why people think what they think.</p></div></div>
+      <div class="svc"><a class="hit" href="#rapid" style="left:654px;top:0;width:302px;height:580px" aria-label="Rapid IDIs"></a>
+        <div class="obj" style="left:652px;top:49px;width:238px;height:238px"><img src="img/v1/camera.png" alt="A pewter film camera"></div>
+        <img class="hov" src="img/v1/hover1.svg" alt="" style="left:607px;top:8px">
+        <div class="txt" style="left:660px"><span class="n24">03</span><h3>Rapid IDIs</h3><p>One-on-one video interviews, so you see how people react, not just what they say.</p></div></div>
+      <div class="svc"><a class="hit" href="#research" style="left:984px;top:0;width:302px;height:580px" aria-label="Reports and Briefings"></a>
+        <div class="obj" style="left:934px;top:6px;width:293px;height:293px"><img src="img/v1/reports.png" alt="A stack of reports in a folder, with pie charts"></div>
+        <img class="hov" src="img/v1/hover3.svg" alt="" style="left:917px;top:8px">
+        <div class="txt" style="left:990px"><span class="n24">04</span><h3 style="width:290px">Reports <b>+</b> Briefings</h3><p>Clear, sourced reports and in-person briefings that turn what Canadians told us into decisions.</p></div></div>
     </div>
   </div>
   <div class="logos" aria-label="Featured in"><div class="lt" id="lt"></div></div>
@@ -470,7 +486,7 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
 <section class="dq" id="por" aria-labelledby="dq-h">
   <div class="in">
     <p class="note13 lab">Research you can defend in the room.</p>
-    <h2 class="h96" id="dq-h">Public Opinion Research</h2>
+    <h2 class="h96" id="dq-h">Survey Research</h2>
     <p class="body">Every finding has to hold up when someone pushes back. We do no party work, verify every respondent, field in English and French, and publish our methods with every finding.</p>
     <div class="pillars"><div><b>Nonpartisan</b><span>By design</span></div><div><b>Real people</b><span>Checked</span></div><div><b>Bilingual</b><span>EN + FR</span></div><div><b>Open methods</b><span>Published</span></div></div>
   </div>
@@ -491,6 +507,7 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
   <div class="pin" id="pin">
     <div class="stage" id="stage">
       <div class="panel" style="left:0">
+        <h2 class="h96 snap-h" id="snap-h">Text Snapshot</h2>
         <div class="cnt"><span class="n24">01</span><span>/ 05</span></div>
         <p class="lab">Human-led research design</p><h3>Sharp<br>questions.</h3>
         <p class="ds">Our researchers define the problem and the key questions, then build a custom interview guide.</p>
@@ -594,6 +611,18 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
   </div>
 </section>
 
+<section class="rapid" id="rapid" aria-labelledby="rapid-h">
+  <div class="in">
+    <h2 class="h96" id="rapid-h">Rapid IDIs</h2>
+    <div class="vid" role="img" aria-label="Video placeholder for a Rapid IDI interview clip">
+      <span class="play" aria-hidden="true"><svg width="28" height="32" viewBox="0 0 28 32"><path d="M0 0 28 16 0 32z" fill="#0E2545"/></svg></span>
+      <span class="vcap">Video placeholder · a real Rapid IDI clip, with the participant’s consent</span>
+    </div>
+    <p class="rh">See how people react, not just what they say.</p>
+    <p class="rb2">One-on-one video interviews with the people you need to hear from, in English or French. We watch the reaction, then brief you on what it means.</p>
+  </div>
+</section>
+
 <section class="rb" id="research" aria-labelledby="r-h"><div class="in"><h2 class="h96" id="r-h">Reports + Briefings</h2></div></section>
 
 <section class="story" aria-label="Latest from Kyla">
@@ -634,7 +663,7 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
     <img class="logo" src="img/v1/footer-logo.svg" alt="Relay Strategies" width="220" height="94">
     <p class="tag">Canada’s sharpest research firm.</p>
     <p class="land">Land acknowledgement: wording to come from Kyla.</p>
-    <div class="fcol" style="left:560px"><h4>On this page</h4><a href="#what">What we do</a><a href="#who">Who we partner with</a><a href="#snapshot">Text Snapshot</a><a href="#research">Research + briefings</a></div>
+    <div class="fcol" style="left:560px"><h4>On this page</h4><a href="#what">What we do</a><a href="#who">Who we partner with</a><a href="#snapshot">Text Snapshot</a><a href="#rapid">Rapid IDIs</a><a href="#research">Research + briefings</a></div>
     <div class="fcol" style="left:800px"><h4>Contact</h4><a href="#book" data-book>Book a call</a><a href="#book" data-book>Email (Kyla to confirm)</a><a href="#top">LinkedIn</a><a href="https://relaywithkyla.substack.com/" target="_blank" rel="noopener">Substack</a></div>
     <div class="fcol" style="left:1060px"><h4>Take part in research</h4><p>Want your view in our research? Join the participant list and we may invite you to a short text survey now and then.</p><a class="join" href="#top">Join the participant list →</a></div>
     <div class="rule"></div>
