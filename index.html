@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay one-pager · V1 prototype</title>
+<meta name="claude:search" content="A clickable one-page website prototype for Relay Strategies, built from the One pager V1 Figma design: refraction-lens hero, services with a hover circle, partner pop-ups, rotating quotes, a horizontal Text Snapshot story with animated phone screens, an animated bar chart, research cards from Kyla's Substack, a Substack signup, footer and cookie banner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;900&family=Literata:opsz,wght@7..72,300;7..72,400&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{--z:1;color-scheme:light;--navy:#0E2545;--linen:#F4EFE8;--paper:#FBF9F6;--orchid:#E578D6;--dorchid:#B347C2;--slate:#56637A;--ui:"Figtree",system-ui,sans-serif;--serif:"Literata",Georgia,serif;--num:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html,body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.5 var(--ui);overflow-x:clip}
+a{color:inherit}
+img{display:block}
+p,h1,h2,h3{text-wrap:pretty}
+.in{width:1440px;margin:0 auto;position:relative;zoom:var(--z)}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 15px/1 var(--ui);padding:13px 22px;border-radius:2px;text-decoration:none;border:0;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--dorchid);outline-offset:3px}
+.pink{background:var(--orchid);color:var(--navy)}.pink:hover{background:var(--dorchid);color:var(--paper)}
+.dark{background:var(--navy);color:var(--paper)}.dark:hover{background:var(--orchid);color:var(--navy)}
+.h96{font:600 96px/.9 var(--ui);letter-spacing:-.04em;margin:0}
+.note13{font:500 13px/1.5 var(--ui);margin:0}
+.n24{font:400 24px var(--num);color:var(--dorchid)}
+section{scroll-margin-top:88px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* scroll progress: 10px pink bar on the right edge, fills top to bottom */
+.progress{position:fixed;right:0;top:0;width:10px;height:100%;background:var(--orchid);transform-origin:50% 0;transform:scaleY(0);z-index:70;pointer-events:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:40;background:var(--navy);height:calc(88px*var(--z));border-bottom:1px solid rgba(14,37,69,.08);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+nav.hide{transform:translateY(-100%)}
+nav .in{display:flex;align-items:center;justify-content:space-between;height:88px;padding:0 80px}
+nav .links{display:flex;gap:36px;width:460px;font:500 15px var(--ui);color:var(--paper)}
+nav .links a{text-decoration:none;transition:color .2s}nav .links a:hover{color:var(--orchid)}
+nav .right{display:flex;align-items:center;gap:20px}
+nav .lang{font:500 15px var(--ui);color:var(--slate)}
+nav .btn{width:205px}
+
+</style>
+</head>
+<body>
+<script>(()=>{const f=()=>document.documentElement.style.setProperty("--z",Math.min(1,innerWidth/1440));f();addEventListener("resize",f);})();</script>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav aria-label="Main">
+  <div class="in">
+    <a href="#top" aria-label="Relay home"><svg width="101" height="36" viewBox="0 0 101 36" fill="none" aria-hidden="true"><path d="M0 0H50.22L48.42 2.16H2.16V33.84H50.22L48.42 36H0V0Z" fill="#FBF9F6"/><path d="M52.3781 0H100.798V36H50.5781L52.3781 33.84H98.6381V2.16H50.5781L52.3781 0Z" fill="#FBF9F6"/><path d="M14.2404 26.14V10.012H19.9313C21.0372 10.012 22.0126 10.227 22.8574 10.6571C23.7022 11.0872 24.3627 11.6862 24.8388 12.4542C25.315 13.2069 25.5531 14.0824 25.5531 15.0808C25.5531 16.1406 25.2612 17.0776 24.6776 17.8917C24.0939 18.6904 23.3259 19.2818 22.3736 19.6658L26.1982 26.14H23.18L19.724 20.1726C19.6318 20.188 19.532 20.1957 19.4244 20.1957C19.3323 20.1957 19.2324 20.1957 19.1249 20.1957H16.9131V26.14H14.2404ZM16.9131 17.7304H20.0465C20.5688 17.7304 21.0296 17.6152 21.4289 17.3848C21.8436 17.1544 22.1739 16.8395 22.4196 16.4402C22.6808 16.0408 22.8113 15.5877 22.8113 15.0808C22.8113 14.3128 22.5348 13.683 21.9819 13.1915C21.4289 12.7 20.7147 12.4542 19.8392 12.4542H16.9131V17.7304ZM30.2928 26.14V10.012H40.2231V12.4542H32.9655V16.7397H39.3706V19.1358H32.9655V23.6978H40.2922V26.14H30.2928ZM45.2652 26.14V10.012H47.9379V23.6978H55.2416V26.14H45.2652ZM57.1602 26.14L63.5883 10.012H66.4223L72.8735 26.14H70.0395L68.4498 22.1771H61.5608L59.9941 26.14H57.1602ZM62.4594 19.804H67.5512L65.0168 13.3528L62.4594 19.804ZM79.7815 26.14V19.3662L74.0445 10.012H77.1089L81.1178 16.6706L85.1268 10.012H88.1911L82.4541 19.3432V26.14H79.7815Z" fill="#FBF9F6"/></svg></a>
+    <div class="links"><a href="#what">About</a><a href="#por">Public Opinion</a><a href="#snapshot">Text Snapshot</a><a href="#research">Research</a></div>
+    <div class="right"><span class="lang">EN · FR</span><a class="btn pink" href="#book" data-book>Book a Call</a></div>
+  </div>
+</nav>
+<style>
+.hero{position:relative;overflow:hidden;height:calc(941px*var(--z));background:var(--linen)}
+.hero.fine{cursor:none}
+.content{position:absolute;left:0;right:0;top:0;height:845px;width:1440px;margin:0 auto;zoom:var(--z)}
+.content .col{position:absolute;left:81px;top:0;width:990px;height:845px;padding:80px 0;display:flex;flex-direction:column;justify-content:center;gap:32px}
+.ghost{position:absolute;right:80px;top:195px;margin:0;text-align:right;font:600 104px/.92 var(--ui);letter-spacing:-.04em;color:rgba(14,37,69,.045);white-space:nowrap;pointer-events:none}
+.eyebrow{font:300 32px/1.45 var(--serif);letter-spacing:-.02em;margin:0;opacity:.8;text-transform:capitalize}
+h1{font:600 104px/.96 var(--ui);letter-spacing:-.05em;margin:0;width:933px}
+h1 em{font-style:normal;color:var(--dorchid);display:inline-grid;white-space:nowrap;vertical-align:top}
+h1 em .w{grid-area:1/1;white-space:nowrap}
+h1 em .ch{display:inline-block;transition:opacity .32s ease,transform .42s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*25ms)}
+h1 em .w.in .ch{opacity:0;transform:translateY(.14em)}
+h1 em .w.out .ch{opacity:0;transform:translateY(-.14em)}
+.lede{font:300 20px/1.45 var(--serif);letter-spacing:-.02em;width:435px;margin:0;opacity:.8}
+.content .btn{width:205px;border-radius:0}
+.content .dark.hv{background:var(--orchid);color:var(--navy)}
+h1 .l1{white-space:nowrap}
+
+/* the magnifier, with the lens opening (376 × 364 at 481, 133 in a 1080 image) filled by the refraction */
+.glass{position:absolute;left:0;top:0;width:var(--g);height:var(--g);--g:min(82.4vw,1186px);pointer-events:none;will-change:transform;z-index:6}
+.lens{position:absolute;left:44.537%;top:12.315%;width:34.815%;height:33.704%;clip-path:url(#lensClip)}
+.view{position:absolute;inset:0;background:var(--linen);filter:url(#refract);overflow:hidden}
+.view .content{pointer-events:none}
+.tint{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:soft-light}
+.shine{position:absolute;inset:0;background:radial-gradient(ellipse at 32% 22%,rgba(255,255,255,.5),rgba(255,255,255,0) 30%),radial-gradient(ellipse at 72% 84%,rgba(255,255,255,.16),rgba(255,255,255,0) 32%),radial-gradient(ellipse,rgba(255,255,255,0) 60%,rgba(14,37,69,.12) 88%,rgba(14,37,69,.26) 100%)}
+.mag{position:absolute;inset:0;width:100%;height:100%}
+
+.bar{position:absolute;left:0;right:0;top:calc(845px*var(--z));height:calc(96px*var(--z));display:grid;grid-template-columns:1070fr 370fr;z-index:4}
+.bar a{display:flex;align-items:center;text-decoration:none;transition:background .2s}
+.bar .sub{background:var(--orchid);color:var(--navy);padding-left:max(0px,calc(50vw - 720px*var(--z)) + 81px*var(--z));font:600 calc(24px*var(--z)) var(--ui);letter-spacing:-.04em}
+.bar .sub:hover,.bar .sub.hv{background:var(--navy);color:var(--orchid)}
+.bar .down{background:var(--navy);justify-content:center}.bar .down svg{zoom:var(--z)}
+.bar .down path{stroke:var(--orchid);transition:stroke .2s}
+.bar .down:hover,.bar .down.hv{background:var(--orchid)}.bar .down:hover path,.bar .down.hv path{stroke:var(--navy)}
+
+</style>
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="content" id="content">
+    <div class="col">
+      <p class="eyebrow">Canada’s sharpest research firm</p>
+      <h1><span class="l1">Know what <em>Canadians</em></span><br>think, and why.</h1>
+      <p class="lede">We find out what Canadians really think, test it until it holds, and brief the people who decide.</p>
+      <a class="btn dark" href="#book" data-book>Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="glass" id="glass" aria-hidden="true">
+    <div class="lens" id="lens">
+      <div class="view" id="view"></div>
+      <svg class="tint" viewBox="0 0 376 364" preserveAspectRatio="none"><path d="M42.1455 87.6592C110.63 -10.3438 265.562 -34.3023 347.14 57.6582C385.639 105.658 389.986 192.919 332.01 275.896C272.961 360.405 136.858 390.762 60.1426 337.159C-16.5731 283.557 -16.9028 172.169 42.1455 87.6592Z" fill="#B2B2B2"/></svg>
+      <div class="shine"></div>
+    </div>
+    <img class="mag" src="img/magnifier.png" alt="">
+  </div>
+
+  <div class="bar">
+    <a class="sub" href="https://relaywithkyla.substack.com/" target="_blank" rel="noopener">Subscribe to our Substack</a>
+    <a class="down" href="#what" aria-label="Scroll to What we do"><svg width="22" height="29" viewBox="0 0 22 29" fill="none" aria-hidden="true"><path d="M10.8516 0V26.5M20.8516 16.5L10.8516 26.5L0.851562 16.5" stroke-width="2.4"/></svg></a>
+  </div>
+</section>
+<style>
+/* What we do */
+.what{background:var(--paper);position:relative}
+.what .in{height:1396px}
+.what h2{position:absolute;left:92px;top:120px}
+.what .intro{position:absolute;left:92px;top:238px;width:942px;margin:0;font:300 32px/1.3 var(--serif);letter-spacing:-.02em}
+.what .aside{position:absolute;left:1157px;top:172px}
+.svcs{position:absolute;left:76px;top:434px;width:958px;height:580px}
+.svc{position:absolute;inset:0;pointer-events:none}
+.svc a{pointer-events:auto;position:absolute;text-decoration:none;color:inherit}
+.svc .hit{display:block}
+.svc .obj{position:absolute;pointer-events:none;z-index:2}
+.svc .obj img{width:100%;height:100%;object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.svc .hov{position:absolute;width:328px;height:328px;z-index:1;pointer-events:none;transform:scale(.6);opacity:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+.svc.on .hov{transform:none;opacity:1}
+.svc.on .obj img{transform:scale(1.03)}
+.svc .txt{position:absolute;top:302px;width:290px;display:flex;flex-direction:column;gap:16px;z-index:2;pointer-events:none}
+.svc .hit{z-index:4}
+.svc .rule{height:1px;background:rgba(14,37,69,.25)}
+.svc h3{margin:0;font:600 32px/1 var(--ui);letter-spacing:-.04em;width:250px}
+.svc h3 b{color:var(--dorchid);font-weight:600}
+.svc p{margin:0;font:300 17px/1.4 var(--serif);letter-spacing:-.02em;color:var(--slate)}
+.logos{position:absolute;left:0;top:calc(1197px*var(--z));width:calc(100% / var(--z));height:79px;overflow:hidden;zoom:var(--z)}
+.lt{display:flex;width:max-content;animation:tick 36s linear infinite}
+.logos:hover .lt{animation-play-state:paused}
+.lt>div{width:239px;height:79px;margin-right:36px;position:relative;flex:none}
+.lt img{position:absolute;inset:0;width:239px;height:79px;mix-blend-mode:multiply}
+.lt .wm{position:absolute;white-space:nowrap;color:var(--navy)}
+.lt .hb{left:36px;top:26px;font:600 24px var(--ui)}
+.lt .pw{left:53px;top:19.5px;font:300 28px var(--serif)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* Who we partner with */
+.who{background:var(--paper)}
+.who .in{height:1028px}
+.who h2{position:absolute;left:81px;top:86px;white-space:nowrap}
+.who .aside{position:absolute;left:1157px;top:132px;width:158px}
+.rows{position:absolute;left:83px;top:330px;width:958px;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:32px}
+.rows li{display:flex;flex-direction:column;gap:32px}
+.rows li::after{content:"";height:1px;background:var(--navy)}
+.rows button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.rows .l{display:flex;align-items:center;gap:64px;width:663px}
+.rows .n{width:32px}
+.rows .tt{display:flex;align-items:center;gap:32px}
+.rows .t{width:320px;white-space:nowrap;font:600 44px var(--ui);letter-spacing:-.04em;transition:transform .3s cubic-bezier(.2,.7,.2,1),color .2s}
+.rows .d{width:364px;font:300 17px/1.4 var(--serif);letter-spacing:-.02em;color:var(--slate)}
+.rows .a{font:400 32px var(--ui);transition:transform .3s cubic-bezier(.2,.7,.2,1),color .2s}
+.rows button:hover .t{transform:translateX(8px)}.rows button:hover .a{transform:translateX(8px);color:var(--dorchid)}
+.rows button:focus-visible{outline:2px solid var(--dorchid);outline-offset:8px}
+
+/* Partner modal (museum card) */
+dialog.modal{border:0;padding:0;width:712px;height:663px;max-width:none;max-height:none;background:transparent;overflow:visible;zoom:min(var(--z),calc((100vh - 32px)/663px))}
+.card-m{position:absolute;left:96px;top:0;width:520px;height:663px;background:var(--paper);color:var(--navy);border-radius:24px;box-shadow:0 16px 48px rgba(14,37,69,.18);overflow:hidden}
+.m-arrow{all:unset;position:absolute;top:303.5px;width:56px;height:56px;border-radius:28px;background:var(--paper);display:grid;place-items:center;font:400 24px var(--ui);color:var(--navy);cursor:pointer;transition:background .2s}
+.m-arrow:hover{background:var(--orchid)}
+.m-arrow:focus-visible{outline:2px solid var(--orchid);outline-offset:3px}
+.m-prev{left:0}.m-next{right:0}
+dialog.modal::backdrop{background:rgba(14,37,69,.6)}
+dialog.modal[open]{animation:pop .32s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.m-count{position:absolute;left:32px;top:28px;margin:0}
+.m-close{all:unset;position:absolute;right:24px;top:16px;font:400 20px var(--ui);cursor:pointer;padding:6px 8px}
+.m-obj{position:absolute;left:111px;top:22.5px;width:380px;height:380px;object-fit:contain}
+.m-body{position:absolute;left:32px;top:386.5px;width:456px;display:flex;flex-direction:column;gap:24px;align-items:center}
+.m-txt{display:flex;flex-direction:column;gap:8px;align-items:center;width:100%}
+.m-body h3{margin:0;font:600 56px var(--ui);letter-spacing:-.04em;text-align:center}
+.m-sub{margin:0;font:500 15px var(--ui);color:var(--dorchid);text-align:center}
+.m-desc{margin:0;width:370px;font:300 17px/1.45 var(--serif);letter-spacing:-.02em}
+.m-body .btn{width:100%}
+.modal .swap{transition:opacity .2s}.modal.fade .swap{opacity:0}
+
+/* Book a call */
+dialog.book{border:0;padding:40px;width:520px;background:var(--paper);color:var(--navy);border-radius:24px;box-shadow:0 16px 48px rgba(14,37,69,.18);zoom:min(var(--z),calc((100vh - 32px)/760px));max-height:none}
+dialog.book::backdrop{background:rgba(14,37,69,.6)}
+dialog.book[open]{animation:pop .32s cubic-bezier(.2,.7,.2,1)}
+.book .b-k{margin:0 0 8px;font:500 15px var(--ui);color:var(--dorchid)}
+.book h3{margin:0 0 8px;font:600 44px/1 var(--ui);letter-spacing:-.04em}
+.book .b-d{margin:0 0 24px;font:300 17px/1.45 var(--serif);letter-spacing:-.02em}
+.book form{display:flex;flex-direction:column;gap:14px}
+.book label{display:flex;flex-direction:column;gap:6px;font:500 13px var(--ui)}
+.book input,.book textarea{font:400 16px var(--ui);color:var(--navy);background:#fff;border:1px solid rgba(14,37,69,.2);border-radius:2px;padding:12px 14px;resize:vertical}
+.book input:focus,.book textarea:focus{outline:2px solid var(--orchid);outline-offset:0;border-color:transparent}
+.book .btn{margin-top:6px;width:100%}
+.book small{font:400 12px var(--ui);color:var(--slate)}
+
+/* Public Opinion Research (data quality) */
+.dq{background:var(--navy);color:var(--paper)}
+.dq .in{height:589px}
+.dq .lab{position:absolute;left:80px;top:124px;width:290px}
+.dq h2{position:absolute;left:80px;top:176px;width:533px}
+.dq .body{position:absolute;left:617px;top:176px;width:748px;margin:0;font:300 32px/1.3 var(--serif);letter-spacing:-.02em}
+.pillars{position:absolute;left:617px;top:389px;width:746px;display:flex;justify-content:space-between}
+.pillars div{width:180px;display:flex;flex-direction:column;gap:16px}
+.pillars div::before{content:"";height:1px;background:rgba(251,249,246,.35)}
+.pillars b{font:600 24px var(--ui);letter-spacing:-.04em}
+.pillars span{font:500 12px var(--ui);color:var(--orchid)}
+
+/* Quote carousel */
+.quotes{background:#0F2446;color:var(--paper);overflow:hidden}
+.quotes .in{height:769px}
+.q-photo{position:absolute;left:0;top:0;width:1440px;height:769px}
+.q-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.q-photo img.on{opacity:1}
+.q-in{position:absolute;left:618px;top:120px;width:742px;display:flex;flex-direction:column;gap:80px}
+.q-lede{margin:0;width:502px;font:300 20px/1.45 var(--serif);letter-spacing:-.02em;opacity:.8}
+.q-block{display:flex;flex-direction:column;gap:32px}
+.q-text{margin:0;height:230px;font:400 64px/1.08 var(--serif);letter-spacing:-.02em;text-transform:uppercase;transition:opacity .3s,transform .3s}
+.q-text .hl{color:var(--orchid)}
+.q-block.swap .q-text{opacity:0}
+.q-text .wd{display:inline-block;opacity:0;transform:translateY(.25em);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--w)*70ms)}
+.q-text.go .wd{opacity:1;transform:none}
+.q-cite{font:500 13px var(--ui);opacity:.75;font-style:normal}
+.q-ctrl{display:flex;align-items:center;gap:82px}
+.q-track{width:502px;height:2px;background:#2B4064;position:relative}
+.q-track i{position:absolute;left:0;top:0;height:2px;width:0;background:var(--orchid)}
+.q-track i.run{animation:qbar 7s linear forwards}
+@keyframes qbar{to{width:100%}}
+.q-btns{display:flex;justify-content:space-between;width:158px}
+.q-btns button{all:unset;width:56px;height:56px;background:url(img/v1/ring.svg) center/56px 56px no-repeat;display:grid;place-items:center;font:400 22px var(--ui);color:var(--paper);cursor:pointer;border-radius:50%;transition:background-color .2s,color .2s}
+.q-btns button:hover{background-color:var(--orchid);color:var(--navy)}
+
+/* Text Snapshot horizontal track */
+.snap{background:var(--linen);position:relative}
+.snap .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.snap .stage{position:absolute;left:0;top:50%;width:7200px;height:1000px;transform-origin:0 50%}
+.panel{position:absolute;top:0;width:1440px;height:1000px}
+.panel .cnt{position:absolute;left:80px;top:120px;display:flex;gap:0}
+.panel .cnt span+span{font:500 13px var(--ui);color:rgba(14,37,69,.45);margin-left:2px;padding-top:6px}
+.panel .lab{position:absolute;left:80px;top:280px;font:500 13px var(--ui);color:rgba(14,37,69,.6);margin:0;white-space:nowrap}
+.panel h3{position:absolute;left:74px;top:310px;margin:0;font:600 96px/.92 var(--ui);letter-spacing:-.05em;white-space:nowrap}
+.panel .ds{position:absolute;left:80px;top:540px;width:360px;margin:0;font:300 17px/1.5 var(--serif);letter-spacing:-.02em}
+.phone{position:absolute;left:800px;top:162.4px;width:332px;height:675.2px;background:var(--paper);border-radius:37.6px;overflow:hidden;box-shadow:0 9.6px 51.2px -12.8px rgba(0,0,0,.25),0 -9.6px 51.2px -12.8px rgba(255,255,255,.64),0 12.8px 25.6px -9.6px rgba(0,0,0,.25)}
+.phone>*{position:absolute;margin:0}
+.ph-s{font:400 8.8px var(--ui);letter-spacing:-.04em}
+.ph-q{font:300 24.8px/1.05 var(--serif);letter-spacing:-.02em;width:275px}
+.choice{width:83px;height:83px;display:grid;place-items:center;font:700 8.8px var(--ui);letter-spacing:-.04em}
+.choice img{position:absolute;inset:0}.choice span{position:relative}
+.ph-k{font:500 10.4px var(--ui);color:rgba(14,37,69,.55)}
+.ph-h{font:600 24px/1.1 var(--ui);letter-spacing:-.03em;width:264px}
+.pill{left:28.8px;width:274.4px;height:51.2px;border-radius:12.8px;background:var(--linen);display:flex;align-items:center;justify-content:space-between;padding:0 16.6px 0 19.2px;font:500 13.6px var(--ui)}
+.cta{left:28.8px;top:580.8px;width:274.4px;height:51.2px;border-radius:25.6px;background:var(--navy);color:var(--paper);display:grid;place-items:center;font:500 13.6px var(--ui)}
+.bub{left:28.43px;width:225px;min-height:54.5px;padding:10.66px 14.22px;font:300 12px/1.4 var(--serif);letter-spacing:-.02em;border-radius:16px 16px 16px 0;background:linear-gradient(180deg,#0E2545,#4B607E);color:var(--paper)}
+.bub.me{left:78.18px;border-radius:16px 16px 0 16px;background:linear-gradient(180deg,#C1B1FC -12.33%,#FBF9F6 147.95%);color:var(--navy)}
+.dot{width:4.8px;height:4.8px;border-radius:2.4px;background:var(--orchid);left:28.8px}
+.sk{height:8px;border-radius:4px;background:#D6D3CB;left:28.8px;transform-origin:0 50%}
+.sec{font:600 13.6px var(--ui);left:41.6px}
+.o{position:absolute;pointer-events:none}
+.o img{width:100%;height:100%;object-fit:contain}
+.o img{animation:bob 5.4s ease-in-out infinite;will-change:transform}
+.panel:nth-child(2) .o img{animation-delay:-1.1s}.panel:nth-child(3) .o img{animation-delay:-2.2s}.panel:nth-child(4) .o img{animation-delay:-3.3s}.panel:nth-child(5) .o img{animation-delay:-4.4s}
+.panel:nth-child(2) .o img,.panel:nth-child(4) .o img{animation:none}
+@keyframes bob{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(1.5px,-9px) rotate(.4deg)}}
+.hprog{position:absolute;left:80px;top:936px;width:7040px;height:4px;background:rgba(14,37,69,.12);overflow:hidden}
+.hprog i{position:absolute;left:0;top:0;height:4px;width:20%;background:var(--orchid)}
+/* screen animations: each panel's phone plays when the panel comes into view */
+.phone .a{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*120ms + 650ms)}
+.panel.on .phone .a{opacity:1;transform:none}
+.phone .sk.a{transform:scaleX(0)}.panel.on .phone .sk.a{transform:scaleX(1)}
+.gauge{left:65.15px;top:118.46px;width:201.4px;height:201.4px}
+.gauge .gm{stroke-dasharray:100 100}
+.wave{left:25.5px;top:422px;width:272px;height:58px;clip-path:inset(-8px 100% -8px -4px);transition:clip-path 1.4s cubic-bezier(.4,0,.2,1) 1.1s}
+.panel.on .wave{clip-path:inset(-8px -4px -8px -4px)}
+.typing{right:28.8px;top:388px;display:flex;gap:4px;padding:12px 14px;border-radius:16px 16px 0 16px;background:#E9E4F7}
+.typing i{width:6px;height:6px;border-radius:3px;background:#765FCB;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.choice.tap{animation:tap 2.4s ease-in-out infinite 1.9s}
+@keyframes tap{0%,70%,100%{transform:none}80%{transform:scale(.92)}90%{transform:scale(1.04)}}
+@media(max-width:900px){.snap .pin{position:relative;top:0;height:auto;overflow-x:auto}.snap .stage{position:relative;top:0;transform:none!important}}
+
+/* Big Picture */
+.big{background:var(--linen)}
+.big .in{height:962px}
+.big .lab{position:absolute;left:80px;top:222px;font:500 13px var(--ui);color:rgba(14,37,69,.6);margin:0}
+.big h2{position:absolute;left:76px;top:258px;width:520px;font:600 96px/.92 var(--ui);letter-spacing:-.05em;margin:0}
+.big .ds{position:absolute;left:80px;top:488px;width:329px;margin:0;font:300 17px/1.5 var(--serif);letter-spacing:-.02em}
+.big .btn{position:absolute;left:80px;top:572px;width:205px;white-space:nowrap}
+.chart{position:absolute;left:656px;top:276px;width:486px;height:440px}
+.chart .lb{position:absolute;left:0;font:500 15px var(--ui);margin:0}
+.chart .tr{position:absolute;left:0;width:486px;height:28px;background:rgba(201,190,182,.35)}
+.chart .fl{position:absolute;left:0;height:28px;border-radius:0 2px 2px 0;background:linear-gradient(90deg,#E5DED6,#0E2545);width:0;transition:width .8s cubic-bezier(0,0,.2,1);transition-delay:calc(var(--i)*350ms + 200ms)}
+.chart .lb,.chart .tr{opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*350ms)}
+.chart.in .lb,.chart.in .tr{opacity:1;transform:none}
+.chart .fl.p{background:linear-gradient(90deg,#E5DED6,#B347C2)}
+.chart .pc{position:absolute;font:600 16px var(--ui);letter-spacing:-.02em;opacity:0;transition:opacity .3s;transition-delay:calc(var(--i)*350ms + 750ms)}
+.chart.in .fl{width:var(--w)}.chart.in .pc{opacity:1}
+.reply{position:absolute;height:46px;padding:10.66px 14.22px;font:300 15px var(--serif);white-space:nowrap;border-radius:16px 16px 16px 0;background:linear-gradient(180deg,#0E2545,#4B607E);color:var(--paper);opacity:0;transform-origin:0 0;transform:translate(var(--sx,0),var(--sy,0)) scale(1.2255);transition:opacity .45s ease,transform 1.1s cubic-bezier(.65,0,.25,1)}
+.big.stack .reply{opacity:1;transition-delay:calc(var(--s)*160ms)}
+.big.spread .reply{opacity:1;transform:none;transition-delay:calc(var(--i)*90ms)}
+.reply.me{border-radius:16px 16px 0 16px;background:linear-gradient(180deg,#C1B1FC -12.33%,#FBF9F6 147.95%);color:var(--navy)}
+
+
+/* Reports + Briefings */
+.rb{background:var(--paper)}
+.rb .in{height:256px}.rb h2{position:absolute;left:80px;top:107px;white-space:nowrap}
+.story{background:var(--paper)}
+.story .in{height:900px}
+.feature{position:absolute;left:80px;top:0;width:1280px;display:flex;flex-direction:column;gap:32px;text-decoration:none}
+.feature .ph{width:1280px;height:600px;border-radius:24px;overflow:hidden}
+.feature .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.feature:hover .ph img{transform:scale(1.02)}
+.feature h3{margin:0;width:671px;font:600 48px/1.15 var(--ui);letter-spacing:-.04em}
+.feature h3 .arr{color:var(--orchid);display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.feature:hover h3 .arr{transform:translateX(8px)}
+.feature p{margin:0;width:619px;font:300 24px var(--serif)}
+.research{background:#fff;overflow:hidden;position:relative}
+.research .in{height:876px}
+.chips{position:absolute;left:80px;top:50px;display:flex;gap:14px}
+.chips button{all:unset;height:34px;padding:0 16px;border-radius:999px;background:var(--linen);font:500 14px var(--ui);color:var(--navy);cursor:pointer;transition:background .2s,color .2s}
+.chips button[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
+.chips button:hover{background:#E9E1D6}.chips button[aria-pressed="true"]:hover{background:var(--navy)}
+.viewall{position:absolute;left:1250px;top:57px;font:500 16px var(--ui);text-decoration:none;white-space:pre}
+.viewall:hover{color:var(--dorchid)}
+.cards{position:absolute;left:0;top:calc(120px*var(--z));width:calc(100% / var(--z));zoom:var(--z);height:560px;display:flex;gap:40px;padding-left:max(80px,calc(50vw / var(--z) - 640px));overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
+.cards::-webkit-scrollbar{display:none}
+.card{position:relative;flex:none;width:900px;height:560px;border-radius:24px;overflow:hidden;background:#3B4A63;display:flex;align-items:flex-end;justify-content:space-between;padding:48px;text-decoration:none;color:var(--paper)}
+.card[hidden]{display:none}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,37,69,0) 52.946%,rgba(14,37,69,.2) 67.063%,rgba(14,37,69,.72) 80.237%,rgba(14,37,69,.92) 100%)}
+.card:hover img{transform:scale(1.03)}
+.card .tx{position:relative;z-index:1;width:600px;display:flex;flex-direction:column;gap:14px;font-weight:500}
+.card small{font:500 13px var(--ui)}.card b{font:500 28px/1.1 var(--ui)}
+.card .go{position:relative;z-index:1;height:44px;padding:0 22px;border-radius:999px;background:var(--paper);color:var(--navy);display:flex;align-items:center;font:600 15px var(--ui);white-space:pre;transition:background .2s}
+.card:hover .go{background:var(--orchid)}
+.c-arrows{position:absolute;left:1236px;top:720px;display:flex;gap:16px}
+.c-arrows button{all:unset;width:56px;height:56px;border-radius:28px;background:var(--linen);display:grid;place-items:center;font:600 26px var(--ui);color:var(--navy);cursor:pointer;transition:background .2s}
+.c-arrows button:hover{background:var(--orchid)}
+.rnote{position:absolute;left:80px;top:740px;margin:0;font:400 12px var(--ui);color:#A3ABB8}
+
+/* Pre-footer */
+.pre{background:var(--dorchid);color:var(--navy)}
+.pre .in{height:792px}
+.pre .txt{position:absolute;left:363px;top:200px;width:714px;display:flex;flex-direction:column;gap:32px;text-align:center}
+.pre .txt p{margin:0}
+.pre .k{font:500 15px var(--ui)}
+.pre h2{margin:0;font:600 88px/1 var(--ui);letter-spacing:-.04em}
+.pre .s{font:300 24px var(--serif);letter-spacing:-.02em}
+.sform{position:absolute;left:470px;top:522px;display:flex}
+.sform input{width:360px;height:56px;border:0;border-radius:2px 0 0 2px;background:var(--paper);padding:0 20px;font:400 17px var(--ui);color:var(--navy)}
+.sform input::placeholder{color:rgba(14,37,69,.55)}
+.sform button{width:140px;height:56px;border:0;border-radius:0 2px 2px 0;background:var(--navy);color:var(--paper);font:600 16px var(--ui);cursor:pointer;transition:background .2s,color .2s}
+.sform button:hover{background:var(--orchid);color:var(--navy)}
+.pre small{position:absolute;left:0;right:0;top:598px;text-align:center;font:400 13px var(--ui)}
+
+/* Footer */
+footer{background:var(--navy);color:var(--paper)}
+footer .in{height:460px}
+footer .logo{position:absolute;left:80px;top:80px;width:220px;height:93.5px}
+footer .tag{position:absolute;left:80px;top:196px;margin:0;font:300 18px var(--serif);letter-spacing:-.02em}
+footer .land{position:absolute;left:80px;top:236px;width:380px;margin:0;font:400 13px var(--ui);opacity:.7}
+.fcol{position:absolute;top:80px;display:flex;flex-direction:column}
+.fcol h4{margin:0 0 15px;font:500 13px var(--ui);color:var(--orchid)}
+.fcol a{font:400 16px/30px var(--ui);text-decoration:none;white-space:nowrap}
+.fcol a:hover{color:var(--orchid)}
+.fcol p{margin:0;width:300px;font:300 16px/1.45 var(--serif);letter-spacing:-.02em}
+.fcol .join{margin-top:20px;font:500 14px var(--ui);line-height:1.2;border-bottom:1px solid var(--paper);align-self:flex-start;padding-bottom:3px}
+footer .rule{position:absolute;left:80px;top:360px;width:1280px;height:1px;background:rgba(251,249,246,.25)}
+footer .legal{position:absolute;left:80px;top:388px;margin:0;font:400 13px var(--ui);white-space:pre}
+footer .legal a{text-decoration:none}footer .legal a:hover{color:var(--orchid)}
+footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
+
+/* Cookie banner */
+.cookie{position:fixed;left:24px;bottom:24px;width:min(420px,calc(100vw - 48px));background:var(--paper);color:var(--navy);border-radius:24px;box-shadow:0 16px 48px rgba(14,37,69,.18);padding:28px 32px;z-index:60;transform:translateY(20px);opacity:0;transition:transform .4s cubic-bezier(.2,.7,.2,1),opacity .4s ease}
+.cookie.show{transform:none;opacity:1}
+.cookie h4{font:600 20px var(--ui);letter-spacing:-.02em;margin:0 0 8px}.cookie p{font:300 15px/1.45 var(--serif);margin:0 0 18px}
+.cookie .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cookie button{font:600 15px var(--ui);height:46px;border-radius:2px;cursor:pointer;border:0}
+.cookie .acc{background:var(--orchid);color:var(--navy)}.cookie .ess{background:var(--linen);color:var(--navy)}
+.cookie a{display:inline-block;margin-top:14px;font:500 13px var(--ui)}
+</style>
+
+<section class="what" id="what" aria-labelledby="what-h">
+  <div class="in">
+    <h2 class="h96" id="what-h">What we do</h2>
+    <p class="intro">We find out what Canadians really think, test it until it holds, and brief the people who decide in plain language. Every project runs the same way, so you always know where an answer came from.</p>
+    <p class="note13 aside">Keep scrolling.<br>The proof is coming.</p>
+    <div class="svcs">
+      <div class="svc"><a class="hit" href="#por" style="left:-6px;top:0;width:302px;height:580px" aria-label="Public Opinion Research"></a>
+        <div class="obj" style="left:-6px;top:17px;width:278px;height:278px"><img src="img/v1/tally.png" alt="A pewter tally counter"></div>
+        <img class="hov" src="img/v1/hover1.svg" alt="" style="left:-31px;top:-8px">
+        <div class="txt" style="left:0"><div class="rule"></div><span class="n24">01</span><h3>Public Opinion Research</h3><p>Bilingual surveys, polls and interviews with verified respondents, built to hold up when someone pushes back.</p></div></div>
+      <div class="svc"><a class="hit" href="#snapshot" style="left:334px;top:0;width:302px;height:580px" aria-label="Text Snapshot"></a>
+        <div class="obj" style="left:296px;top:0;width:306px;height:306px"><img src="img/v1/flipphone.png" alt="A pewter flip phone"></div>
+        <img class="hov" src="img/v1/hover2.svg" alt="" style="left:288px;top:-1px">
+        <div class="txt" style="left:334px"><div class="rule"></div><span class="n24">02</span><h3>Text<br>Snapshot</h3><p>Hundreds of one-on-one text interviews at once, so you hear why people think what they think.</p></div></div>
+      <div class="svc"><a class="hit" href="#research" style="left:668px;top:0;width:302px;height:580px" aria-label="Reports and Briefings"></a>
+        <div class="obj" style="left:655px;top:6px;width:293px;height:293px"><img src="img/v1/reports.png" alt="A stack of reports in a folder, with pie charts"></div>
+        <img class="hov" src="img/v1/hover3.svg" alt="" style="left:649px;top:17px">
+        <div class="txt" style="left:668px"><div class="rule"></div><span class="n24">03</span><h3>Reports <b>+</b><br>Briefings</h3><p>Clear, sourced reports and in-person briefings that turn what Canadians told us into decisions.</p></div></div>
+    </div>
+  </div>
+  <div class="logos" aria-label="Featured in"><div class="lt" id="lt"></div></div>
+</section>
+
+<section class="who" id="who" aria-labelledby="who-h">
+  <div class="in">
+    <h2 class="h96" id="who-h">Who we partner with</h2>
+    <p class="note13 aside">Teams making decisions that affect Canadians.</p>
+    <ul class="rows" id="rows"></ul>
+  </div>
+</section>
+
+<dialog class="modal" id="modal" aria-labelledby="m-h">
+  <button class="m-arrow m-prev" id="m-prev" aria-label="Previous partner">←</button>
+  <button class="m-arrow m-next" id="m-next" aria-label="Next partner">→</button>
+  <div class="card-m">
+  <p class="n24 m-count" id="m-count">1 / 5</p>
+  <button class="m-close" id="m-close" aria-label="Close">✕</button>
+  <img class="m-obj swap" id="m-img" src="" alt="">
+  <div class="m-body swap">
+    <div class="m-txt"><h3 id="m-h"></h3><p class="m-sub" id="m-sub"></p><p class="m-desc" id="m-desc"></p></div>
+    <a class="btn pink" id="m-cta" href="#book"></a>
+  </div>
+  </div>
+</dialog>
+
+<dialog class="book" id="book" aria-labelledby="b-h">
+  <button class="m-close" id="b-close" aria-label="Close">✕</button>
+  <p class="b-k">Book a call</p>
+  <h3 id="b-h">Talk to a researcher.</h3>
+  <p class="b-d">Tell us what you need to know. We’ll reply within one business day with a time for a 30-minute call.</p>
+  <form id="bform">
+    <label>Name<input required autocomplete="name"></label>
+    <label>Work email<input type="email" required autocomplete="email"></label>
+    <label>Organization<input autocomplete="organization"></label>
+    <label>What do you want to find out?<textarea rows="3"></textarea></label>
+    <button class="btn pink" type="submit">Request a call →</button>
+    <small id="b-note">Prototype: Kyla to confirm where requests go (email or booking link).</small>
+  </form>
+</dialog>
+
+<section class="dq" id="por" aria-labelledby="dq-h">
+  <div class="in">
+    <p class="note13 lab">Research you can defend in the room.</p>
+    <h2 class="h96" id="dq-h">Public Opinion Research</h2>
+    <p class="body">Every finding has to hold up when someone pushes back. We do no party work, verify every respondent, field in English and French, and publish our methods with every finding.</p>
+    <div class="pillars"><div><b>Nonpartisan</b><span>By design</span></div><div><b>Real people</b><span>Checked</span></div><div><b>Bilingual</b><span>EN + FR</span></div><div><b>Open methods</b><span>Published</span></div></div>
+  </div>
+</section>
+
+<section class="quotes" aria-label="What Canadians told us">
+  <div class="in">
+    <div class="q-photo" id="q-photo"></div>
+    <div class="q-in">
+      <p class="q-lede">Surveys, polling and interviews, in English and French. We report what people said, in their words.</p>
+      <blockquote class="q-block" id="quote" aria-live="polite" style="margin:0"><p class="q-text" id="q-text"></p><cite class="q-cite">Text Snapshot participant, Alberta · May 2026</cite></blockquote>
+      <div class="q-ctrl"><div class="q-track"><i id="q-bar"></i></div><div class="q-btns"><button id="q-prev" aria-label="Previous quote">←</button><button id="q-next" aria-label="Next quote">→</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="snap" id="snapshot" aria-label="Text Snapshot, in five steps">
+  <div class="pin" id="pin">
+    <div class="stage" id="stage">
+      <div class="panel" style="left:0">
+        <div class="cnt"><span class="n24">01</span><span>/ 05</span></div>
+        <p class="lab">Human-led research design</p><h3>Sharp<br>questions.</h3>
+        <p class="ds">Our researchers define the problem and the key questions, then build a custom interview guide.</p>
+        <div class="phone" aria-label="Phone: the first question">
+          <p class="ph-s" style="left:28.43px;top:37.91px">RELAY · TEXT SNAPSHOT</p><p class="ph-s" style="left:254.68px;top:37.91px">Q1 OF 3</p>
+          <p class="ph-q a" style="left:28.43px;top:106.61px;--d:0">Hi Sam.</p>
+          <p class="ph-q a" style="left:28.43px;top:142.15px;--d:1">How safe do you feel downtown after dark?</p>
+          <div class="choice a" style="left:28.43px;top:497.52px;--d:3"><img src="img/v1/safe.svg" alt=""><span>SAFE</span></div>
+          <div class="choice a" style="left:124.38px;top:497.52px;--d:4"><img src="img/v1/unsure.svg" alt=""><span>UNSURE</span></div>
+          <div class="choice a tap" style="left:220.33px;top:497.52px;--d:5"><img src="img/v1/unsafe.svg" alt=""><span>UNSAFE</span></div>
+          <p class="ph-s a" style="left:28.43px;top:610.05px;--d:6">Reply by text or tap</p>
+        </div>
+        <div class="o" style="left:311.7px;top:234.7px;width:576px;height:576px;transform:rotate(-18.88deg)"><img src="img/v1/pen.png" alt="A fountain pen"></div>
+      </div>
+      <div class="panel" style="left:1440px">
+        <div class="cnt"><span class="n24">02</span><span>/ 05</span></div>
+        <p class="lab">Targeted recruitment</p><h3>Right<br>people.</h3>
+        <p class="ds" style="width:310px">Participants come from a panel of thousands of pre-profiled respondents, matched to who you need to hear from.</p>
+        <div class="phone" aria-label="Phone: who we are hearing from">
+          <p class="ph-k" style="left:28.8px;top:48px">Text Snapshot</p>
+          <p class="ph-h" style="left:28.8px;top:73.6px">Who we’re hearing from</p>
+          <div class="pill a" style="top:168px;--d:0">Region<img src="img/v1/check.svg" alt="" width="22" height="22"></div>
+          <div class="pill a" style="top:232px;--d:1">Age group<img src="img/v1/check.svg" alt="" width="22" height="22"></div>
+          <div class="pill a" style="top:296px;--d:2">Past vote<img src="img/v1/check.svg" alt="" width="22" height="22"></div>
+          <div class="pill a" style="top:360px;--d:3">Renters and owners<img src="img/v1/check.svg" alt="" width="22" height="22"></div>
+          <div class="pill a" style="top:424px;--d:4">Language: EN or FR<img src="img/v1/uncheck.svg" alt="" width="22" height="22"></div>
+          <div class="cta a" style="--d:6">Invites going out by text</div>
+        </div>
+        <div class="o" style="left:301px;top:222px;width:576px;height:576px"><img src="img/v1/cardfile.png" alt="A rotary card file"></div>
+      </div>
+      <div class="panel" style="left:2880px">
+        <div class="cnt"><span class="n24">03</span><span>/ 05</span></div>
+        <p class="lab">Simultaneous text interviews</p><h3>Hundreds<br>talking.</h3>
+        <p class="ds" style="width:278px">Hundreds of text interviews run at once. AI checks quality and adapts the follow-ups in real time.</p>
+        <div class="phone" aria-label="Phone: a text conversation">
+          <p class="ph-s" style="left:28.43px;top:37.91px;white-space:pre">TODAY  ·  6:42 PM</p>
+          <div class="bub a" style="top:118.46px;--d:0">Thanks, Sam. What would make it feel safer?</div>
+          <div class="bub me a" style="top:208.48px;--d:3">Better lighting on King St, and more people around after 8.</div>
+          <div class="bub a" style="top:298.51px;--d:6">Got it. Last one: would you go to a free evening event downtown?</div>
+          <div class="typing a" style="--d:9"><i></i><i></i><i></i></div>
+          <p class="ph-s" style="left:28.43px;top:610.05px">Your answers are anonymous</p>
+        </div>
+        <div class="o" style="left:269.7px;top:39.7px;width:770px;height:770px;transform:rotate(-22.97deg)"><img src="img/v1/handset.png" alt="A telephone handset"></div>
+      </div>
+      <div class="panel" style="left:4320px">
+        <div class="cnt"><span class="n24">04</span><span>/ 05</span></div>
+        <p class="lab">AI-powered analysis</p><h3>Patterns<br>surface.</h3>
+        <p class="ds" style="width:397px">Every conversation becomes one transcript, analysed for themes, emotional drivers, disagreement and differences between audiences.</p>
+        <div class="phone" aria-label="Phone: replies coming in live">
+          <p class="ph-s" style="left:28.43px;top:37.91px">LIVE</p><p class="ph-s" style="left:254.68px;top:37.91px">WAVE 03</p>
+          <div class="gauge"><svg width="202" height="202" viewBox="0 0 202 202" aria-hidden="true"><defs><mask id="gmask"><circle class="gm" stroke-dashoffset="100" cx="100.7" cy="100.7" r="96" fill="none" stroke="#fff" stroke-width="16" pathLength="100" transform="translate(0 201.4) scale(1 -1)"/></mask></defs><path d="M100.688 0C121.951 0 142.668 6.73146 159.87 19.2296C177.073 31.7278 189.877 49.351 196.447 69.5734C203.018 89.7959 203.018 111.579 196.447 131.802C189.877 152.024 177.073 169.647 159.87 182.146C142.668 194.644 121.951 201.375 100.688 201.375C79.4245 201.375 58.7071 194.644 41.5049 182.146C24.3027 169.647 11.4987 152.024 4.928 131.802C-1.64267 111.579 -1.64267 89.7959 4.928 69.5734L12.5888 72.0626C6.54375 90.6672 6.54375 110.708 12.5888 129.313C18.6338 147.917 30.4135 164.131 46.2395 175.629C62.0656 187.127 81.1255 193.32 100.688 193.32C120.25 193.32 139.31 187.127 155.136 175.629C170.962 164.131 182.741 147.917 188.786 129.313C194.831 110.708 194.831 90.6672 188.786 72.0625C182.741 53.4579 170.962 37.2446 155.136 25.7463C139.31 14.248 120.25 8.05501 100.688 8.05501V0Z" fill="#E578D6" mask="url(#gmask)"/></svg></div>
+          <div style="left:103px;top:184.5px;width:125.5px;text-align:center"><p style="margin:0;font:600 40px/1 var(--ui);letter-spacing:-.04em" id="count">1,204</p><p class="ph-s" style="margin:2px 0 0">replies of 1,500</p></div>
+          <p class="a" style="left:28.43px;top:379px;font:300 13.6px var(--serif);letter-spacing:-.02em;--d:2">Sentiment this week</p>
+          <div class="wave"><img src="img/v1/wave.svg" alt="" width="274" height="52" style="width:270.5px;height:auto"></div>
+          <p class="ph-s" style="left:28.43px;top:491.6px">MON</p><p class="ph-s" style="left:278.4px;top:491.6px">SUN</p>
+          <p class="a" style="left:28.43px;top:580.4px;font:300 12px/1.4 var(--serif);letter-spacing:-.02em;--d:6">Top theme: lighting</p>
+          <p class="ph-s" style="left:28.43px;top:610.05px">Updated 2 min ago</p>
+        </div>
+        <div class="o" style="left:226px;top:83px;width:748px;height:748px"><img src="img/v1/microscope.png" alt="A microscope"></div>
+      </div>
+      <div class="panel" style="left:5760px">
+        <div class="cnt"><span class="n24">05</span><span>/ 05</span></div>
+        <p class="lab">Human interpretation and strategy</p><h3>Clear<br>calls.</h3>
+        <p class="ds" style="width:306px">Our researchers bring the judgment and the context, and turn what we heard into recommendations.</p>
+        <div class="phone" aria-label="Phone: the brief">
+          <p class="ph-k" style="left:28.8px;top:48px">The read</p>
+          <p class="ph-h" style="left:28.8px;top:73.6px">Ready to brief.</p>
+          <i class="dot" style="top:144px"></i><p class="sec" style="top:138.4px">What we heard</p>
+          <i class="sk a" style="top:168px;width:274.4px;--d:0"></i><i class="sk a" style="top:185.6px;width:274.4px;--d:1"></i><i class="sk a" style="top:203.2px;width:152px;--d:2"></i>
+          <i class="dot" style="top:280px"></i><p class="sec" style="top:274.4px">Why it matters</p>
+          <i class="sk a" style="top:304px;width:274.4px;--d:3"></i><i class="sk a" style="top:321.6px;width:152px;--d:4"></i>
+          <i class="dot" style="top:416px"></i><p class="sec" style="top:410.4px">What to do next</p>
+          <i class="sk a" style="top:440px;width:274.4px;--d:5"></i><i class="sk a" style="top:457.6px;width:274.4px;--d:6"></i><i class="sk a" style="top:475.2px;width:152px;--d:7"></i>
+          <div class="cta a" style="--d:9">Share the brief</div>
+        </div>
+        <div class="o" style="left:317px;top:148px;width:647px;height:647px"><img src="img/v1/compass.png" alt="An open compass"></div>
+      </div>
+      <div class="hprog"><i id="hprog"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="big" id="big" aria-labelledby="big-h">
+  <div class="in">
+    <p class="lab">Human-led research design</p>
+    <h2 id="big-h">Big<br>Picture.</h2>
+    <p class="ds">Hundreds of answers become one picture: what’s shared, and what divides.</p>
+    <a class="btn pink" href="#book" data-book>Plan a Text Snapshot →</a>
+    <div class="chart" id="chart" role="img" aria-label="Sample chart: better lighting 46%, more people around 31%, busier streets 14%, something else 9%">
+      <p class="lb" style="top:29px;--i:0">Better lighting</p><div class="tr" style="top:55px;--i:0"></div><div class="fl p" style="top:55px;--w:423px;--i:0"></div><b class="pc" style="left:439px;top:60px;color:#B347C2;--i:0">46%</b>
+      <p class="lb" style="top:107px;--i:1">More people around</p><div class="tr" style="top:133px;--i:1"></div><div class="fl" style="top:133px;--w:285px;--i:1"></div><b class="pc" style="left:301px;top:138px;--i:1">31%</b>
+      <p class="lb" style="top:185px;--i:2">Busier streets</p><div class="tr" style="top:211px;--i:2"></div><div class="fl" style="top:211px;--w:129px;--i:2"></div><b class="pc" style="left:145px;top:216px;--i:2">14%</b>
+      <p class="lb" style="top:263px;--i:3">Something else</p><div class="tr" style="top:289px;--i:3"></div><div class="fl" style="top:289px;--w:83px;--i:3"></div><b class="pc" style="left:99px;top:294px;--i:3">9%</b>
+    </div>
+    <span class="reply me" style="left:1194px;top:415px;--dx:60px;--dy:0px;--i:1">It empties out after 8.</span>
+    <span class="reply me" style="left:651px;top:797px;--dx:0px;--dy:50px;--i:2">Fine if I’m with friends.</span>
+    <span class="reply me" style="left:934px;top:71px;--dx:-40px;--dy:-40px;--i:3">Busier streets would help.</span>
+    <span class="reply" style="left:1034px;top:726px;--dx:40px;--dy:-40px;--i:4">Il fait trop sombre le soir.</span>
+    <span class="reply" style="left:533px;top:156px;--dx:60px;--dy:30px;--i:5">Honestly? The lighting.</span>
+  </div>
+</section>
+
+<section class="rb" id="research" aria-labelledby="r-h"><div class="in"><h2 class="h96" id="r-h">Reports + Briefings</h2></div></section>
+
+<section class="story" aria-label="Latest from Kyla">
+  <div class="in">
+    <a class="feature" href="https://relaywithkyla.substack.com/p/not-ready-to-make-nice-the-canada" target="_blank" rel="noopener">
+      <div class="ph"><img src="img/v1/bridge.jpg" alt="The Ambassador Bridge between Windsor and Detroit"></div>
+      <h3>Not ready to make nice: the Canada-US relationship&nbsp; <span class="arr" aria-hidden="true">→</span></h3>
+      <p>If you’re waiting for “normal,” you’ll be waiting a while.&nbsp; ·&nbsp; Kyla Ronellenfitsch · Oct 5 · Latest on Substack</p>
+    </a>
+  </div>
+</section>
+
+<section class="research" aria-label="More research">
+  <div class="in">
+    <div class="chips" id="chips"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="report">Reports</button><button aria-pressed="false" data-f="analysis">Analysis</button><button aria-pressed="false" data-f="brief">Briefings</button></div>
+    <a class="viewall" href="https://relaywithkyla.substack.com/archive" target="_blank" rel="noopener">View all  →</a>
+    <div class="c-arrows"><button id="c-prev" aria-label="Previous posts">←</button><button id="c-next" aria-label="Next posts">→</button></div>
+    <p class="rnote">Cards pull from Kyla’s Substack, Relay with Kyla Ronellenfitsch (relaywithkyla.substack.com). Titles and dates are her real posts.</p>
+  </div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="pre" id="contact" aria-labelledby="pre-h">
+  <div class="in">
+    <div class="txt"><p class="k">Relay with Kyla Ronellenfitsch, on Substack</p><h2 id="pre-h">Get the read before you decide.</h2><p class="s">Kyla’s analysis of what Canadians think, in your inbox.</p></div>
+    <form class="sform" id="sform"><label for="email" style="position:absolute;left:-9999px">Email</label><input id="email" type="email" required placeholder="Your email" autocomplete="email"><button type="submit">Subscribe</button></form>
+    <small id="s-note">Sends you to Substack to confirm. Unsubscribe any time.</small>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <img class="logo" src="img/v1/footer-logo.svg" alt="Relay Strategies" width="220" height="94">
+    <p class="tag">Canada’s sharpest research firm.</p>
+    <p class="land">Land acknowledgement: wording to come from Kyla.</p>
+    <div class="fcol" style="left:560px"><h4>On this page</h4><a href="#what">What we do</a><a href="#who">Who we partner with</a><a href="#snapshot">Text Snapshot</a><a href="#research">Research + briefings</a></div>
+    <div class="fcol" style="left:800px"><h4>Contact</h4><a href="#book" data-book>Book a call</a><a href="#book" data-book>Email (Kyla to confirm)</a><a href="#top">LinkedIn</a><a href="https://relaywithkyla.substack.com/" target="_blank" rel="noopener">Substack</a></div>
+    <div class="fcol" style="left:1060px"><h4>Take part in research</h4><p>Want your view in our research? Join the participant list and we may invite you to a short text survey now and then.</p><a class="join" href="#top">Join the participant list →</a></div>
+    <div class="rule"></div>
+    <p class="legal">© Relay Strategies   ·   <a href="#top">Privacy policy</a>   ·   <a href="#top">Terms of use</a>   ·   <a href="#top">Accessibility</a>   ·   <a href="#" id="cookie-open">Cookie settings</a></p>
+    <span class="lang">EN · FR</span>
+  </div>
+</footer>
+
+<div class="cookie" id="cookie" role="dialog" aria-labelledby="ck-h" aria-live="polite" hidden>
+  <h4 id="ck-h">Cookies</h4>
+  <p>We use a few cookies to see how the site is used. You choose what you’re comfortable with.</p>
+  <div class="row"><button class="acc" data-c="all">Accept all</button><button class="ess" data-c="essential">Essential only</button></div>
+  <a href="#top">Cookie settings</a>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// scroll progress, top to bottom on the right edge
+const prog=$('#progress');
+const onProg=()=>{const h=document.documentElement; prog.style.transform=`scaleY(${Math.min(1,h.scrollTop/(h.scrollHeight-innerHeight||1))})`;};
+addEventListener('scroll',onProg,{passive:true}); onProg();
+const nav=document.querySelector('nav'); let lastY=scrollY;
+addEventListener('scroll',()=>{const y=scrollY; if(Math.abs(y-lastY)<4) return; nav.classList.toggle('hide', y>lastY && y>120 && !document.querySelector('dialog[open]')); lastY=y;},{passive:true});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>nav.classList.add('hide'),50)));
+
+// What we do: hover circle sits over the object, on multiply; click goes to the section
+document.querySelectorAll('.svc').forEach(s=>{
+  const a=s.querySelector('.hit'), h=s.querySelector('.hov'), box=s.parentElement;
+  const home={x:parseFloat(h.style.left),y:parseFloat(h.style.top)}; let tx=home.x, ty=home.y, x=home.x, y=home.y, raf=0;
+  const step=()=>{ x+=(tx-x)*.14; y+=(ty-y)*.14; h.style.left=x+'px'; h.style.top=y+'px'; raf=(Math.abs(tx-x)+Math.abs(ty-y)>.3)?requestAnimationFrame(step):0; };
+  const aim=e=>{ const r=box.getBoundingClientRect(), z=r.width/958; tx=(e.clientX-r.left)/z-164; ty=(e.clientY-r.top)/z-164; if(!raf) raf=requestAnimationFrame(step); };
+  a.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'){ aim(e); x=tx; y=ty; h.style.left=x+'px'; h.style.top=y+'px'; } s.classList.add('on'); });
+  a.addEventListener('pointermove',e=>{ if(e.pointerType==='mouse') aim(e); });
+  a.addEventListener('pointerleave',()=>{ s.classList.remove('on'); });
+  a.addEventListener('focus',()=>s.classList.add('on')); a.addEventListener('blur',()=>s.classList.remove('on'));
+});
+
+// logo strip
+const one='<div><img src="img/logo-walrus.png" alt="The Walrus"></div><div><span class="wm hb">The Herle Burly</span></div><div><img src="img/logo-confed.png" alt="Confederation Centre of the Arts"></div><div><span class="wm pw">Paul Wells</span></div>';
+$('#lt').innerHTML=one.repeat(4);
+
+// Partners + museum-card modal
+const partners=[
+ ['Government','Ministries + agencies','Before a program launches or a policy changes, we hear from the people it affects, in English and French, and brief your team in plain language.','Book a briefing call →','gavel','A pewter gavel'],
+ ['Parliament','Political staff','Fast reads for offices on the Hill: what constituents think about an issue this week, in their own words.','Get a fast read →','mace','A ceremonial mace'],
+ ['Advocacy','Groups + coalitions','Evidence your coalition can stand behind: what Canadians think about your issue, and the words that move them.','Plan your research →','megaphone','A pewter megaphone'],
+ ['Associations','Members, in both official languages','Hear from your members in English and French, then take their own words to the people who decide.','Talk to a researcher →','flags','Desk flags of Canada and Quebec'],
+ ['Public Affairs','Corporate + public affairs teams','Know how a decision will land before you make it public, with research that holds up when someone pushes back.','Book a briefing call →','penletter','A fountain pen on a sealed letter']];
+partners.forEach(p=>{const i=new Image(); i.src=`img/v1/${p[4]}.png`;});
+const rows=$('#rows'), modal=$('#modal'); let mi=0, opener=null;
+partners.forEach((p,i)=>{const li=document.createElement('li'); li.innerHTML=`<button aria-haspopup="dialog"><span class="l"><span class="n24 n">0${i+1}</span><span class="tt"><span class="t">${p[0]}</span><span class="d">${p[1]}</span></span></span><span class="a" aria-hidden="true">→</span></button>`; li.firstChild.addEventListener('click',e=>{opener=e.currentTarget; fill(i); modal.showModal();}); rows.appendChild(li);});
+function fill(i){mi=(i+5)%5; const p=partners[mi]; $('#m-count').textContent=`${mi+1} / 5`; $('#m-h').textContent=p[0]; $('#m-sub').textContent=p[1]; $('#m-desc').textContent=p[2]; $('#m-cta').textContent=p[3]; const im=$('#m-img'); im.src=`img/v1/${p[4]}.png`; im.alt=p[5];}
+function go(i){ if(reduce){fill(i);return;} modal.classList.add('fade'); setTimeout(()=>{fill(i); modal.classList.remove('fade');},180); }
+$('#m-close').onclick=()=>modal.close(); $('#m-prev').onclick=()=>go(mi-1); $('#m-next').onclick=()=>go(mi+1);
+$('#m-cta').addEventListener('click',e=>{e.preventDefault(); modal.close(); book.showModal();});
+modal.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') go(mi-1); if(e.key==='ArrowRight') go(mi+1); });
+modal.addEventListener('click',e=>{ if(e.target===modal) modal.close(); });
+modal.addEventListener('close',()=>opener&&opener.focus());
+
+// Book a call: nav button and hero Get in Touch
+const book=$('#book');
+document.querySelectorAll('[data-book]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault(); book.showModal();}));
+$('#b-close').onclick=()=>book.close();
+book.addEventListener('click',e=>{if(e.target===book) book.close();});
+$('#bform').addEventListener('submit',e=>{e.preventDefault(); $('#b-note').textContent='Thanks. In the live site this would send your request to Relay.';});
+
+// Quotes
+const quotes=[
+ ['It’s a <span class="hl">referendum</span> only crazy people asked for.','qb1'],
+ ['I think everyone deserves a <span class="hl">voice</span>.','qb2'],
+ ['Honestly, Alberta feels kind of stressful but also <span class="hl">full of opportunity right now</span>.','qb3'],
+ ['Things in Alberta are tough. Expensive <span class="hl">gas, food, utilities</span>.','qb4']];
+const qp=$('#q-photo'); quotes.forEach(q=>{const im=new Image(); im.src=`img/v1/${q[1]}.jpg`; im.alt=''; qp.appendChild(im);});
+let qi=-1, qt=null; const bq=$('#quote'), bar=$('#q-bar');
+// one word at a time; long quotes shrink to fit three lines
+function words(html){ const d=document.createElement('div'); d.innerHTML=html; let n=0; const out=[];
+  d.childNodes.forEach(c=>{ const hl=c.nodeType===1; (c.textContent).split(/(\s+)/).forEach(t=>{ if(!t) return; if(/^\s+$/.test(t)){out.push(' ');return;} out.push(`<span class="wd${hl?' hl':''}" style="--w:${n++}">${t}</span>`); }); });
+  return out.join(''); }
+function fit(el){ let fs=64; el.style.height='auto'; el.style.fontSize=fs+'px'; const max=()=>3*fs*1.08+4; while(el.offsetHeight>max()&&fs>36){ fs-=2; el.style.fontSize=fs+'px'; } el.style.height=''; }
+function quote(i){ qi=(i+quotes.length)%quotes.length; bq.classList.add('swap');
+  setTimeout(()=>{ const qt2=$('#q-text'); qt2.classList.remove('go'); qt2.innerHTML=words(quotes[qi][0]); fit(qt2); bq.classList.remove('swap'); requestAnimationFrame(()=>requestAnimationFrame(()=>qt2.classList.add('go'))); },reduce?0:300);
+  [...qp.children].forEach((im,k)=>im.classList.toggle('on',k===qi));
+  bar.classList.remove('run'); void bar.offsetWidth; if(!reduce){bar.classList.add('run'); clearTimeout(qt); qt=setTimeout(()=>quote(qi+1),7000);} else bar.style.width=((qi+1)/quotes.length*100)+'%'; }
+$('#q-prev').onclick=()=>quote(qi-1); $('#q-next').onclick=()=>quote(qi+1); quote(0);
+
+// Text Snapshot: the track moves sideways while the section is pinned; each phone plays as its panel arrives
+const snap=$('#snapshot'), stage=$('#stage'), pin=$('#pin'), hp=$('#hprog'), panels=[...stage.querySelectorAll('.panel')], wide=matchMedia('(min-width:901px)');
+let sc=1, travel=0;
+function sizeSnap(){
+  if(!wide.matches){snap.style.height=''; panels.forEach(p=>p.classList.add('on')); return;}
+  const z=Math.min(1,innerWidth/1440); sc=Math.min(z,innerHeight/1000); travel=7200*sc-innerWidth;
+  snap.style.height=(innerHeight+travel)+'px'; onSnap();
+}
+let counted=false;
+function onSnap(){
+  if(!wide.matches) return;
+  const r=snap.getBoundingClientRect(); const max=snap.offsetHeight-innerHeight; const p=Math.min(1,Math.max(0,-r.top/max));
+  stage.style.transform=`translate(${(innerWidth-1440*sc)/2*0-p*travel}px,-50%) scale(${sc})`;
+  hp.style.width=(20+p*80)+'%';
+  const vis=r.top<innerHeight*.7 && r.bottom>innerHeight*.3;
+  const step=Math.min(4,Math.round(p*4));
+  panels.forEach((el,k)=>{ if(vis && k<=step) el.classList.add('on'); });
+  if(vis && step>=3 && !counted){counted=true; countUp();}
+  if(r.bottom<0 || r.top>innerHeight){ panels.forEach(el=>el.classList.remove('on')); counted=false; }
+}
+function countUp(){const el=$('#count'); if(reduce) return; const t0=performance.now(); const f=t=>{const k=Math.min(1,(t-t0)/1400); el.textContent=Math.round(600+604*(1-Math.pow(1-k,3))).toLocaleString('en-CA'); if(k<1) requestAnimationFrame(f);}; requestAnimationFrame(f);}
+addEventListener('scroll',onSnap,{passive:true}); addEventListener('resize',sizeSnap); sizeSnap();
+
+// Big Picture: bars grow and replies drift in when the section scrolls into view
+const big=$('#big'), chart=$('#chart');
+// replies start stacked like a text thread, then spread out; then the bars build one at a time
+const reps=[...big.querySelectorAll('.reply')];
+// first screen per V1: a thread, navy replies on the left, lilac on the right, a little larger
+const stackAt={'Busier':[863.07,245,0],'Honestly':[792,324.37,1],'It empties':[901.05,405.52,2],'Il fait':[792,486.39,3],'Fine if':[901.05,567.27,4]};
+reps.forEach(r=>{ const k=Object.keys(stackAt).find(k=>r.textContent.startsWith(k)); const [X,Y,o]=stackAt[k]; const L=parseFloat(r.style.left), T=parseFloat(r.style.top); r.style.setProperty('--sx',(X-L)+'px'); r.style.setProperty('--sy',(Y-T)+'px'); r.style.setProperty('--s',o); });
+let bt=[];
+new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.intersectionRatio>=.4){ if(big.classList.contains('stack')||big.classList.contains('spread')) return;
+    if(reduce){big.classList.add('spread'); chart.classList.add('in'); return;}
+    big.classList.add('stack');
+    bt=[setTimeout(()=>big.classList.add('spread'),1500), setTimeout(()=>chart.classList.add('in'),2400)];
+  } else if(!e.isIntersecting && !reduce){ bt.forEach(clearTimeout); big.classList.remove('stack','spread'); chart.classList.remove('in'); }
+}),{threshold:[0,.4]}).observe(big);
+
+// Research cards
+const base='https://relaywithkyla.substack.com/p/';
+const posts=[
+ ['Guest post · Sep 26','The Politician’s Advantage in YouTube’s Algorithm','Read the post  →','the-politicians-advantage-in-youtubes','c1','report'],
+ ['Analysis · Aug 25','Reaction to the CA/US Trade Breakdown: A Little Nuance','Read the analysis  →','reaction-to-the-caus-trade-breakdown','c2','analysis'],
+ ['Text Snapshot · May 22','An Early Read on Smith’s Referendum on a Referendum','Read the snapshot →','an-early-read-on-smiths-referendum','c3','brief'],
+ ['Analysis · May 7','Are we snoozing on healthcare?','Read the analysis →','are-we-snoozing-on-healthcare','c4','analysis'],
+ ['Analysis · Aug 14','Is Ford right? Are we all AI hypocrites?','Read the analysis →','is-ford-right-are-we-all-ai-hypocrites','c5','analysis']];
+const cards=$('#cards');
+cards.innerHTML=posts.map(p=>`<a class="card" data-k="${p[5]}" href="${base+p[3]}" target="_blank" rel="noopener"><img src="img/${p[4]}.jpg" alt="" loading="lazy"><span class="tx"><small>${p[0]}</small><b>${p[1]}</b></span><span class="go">${p[2]}</span></a>`).join('')+'<span style="flex:none;width:40px"></span>';
+document.querySelectorAll('#chips button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b)); const f=b.dataset.f; cards.querySelectorAll('.card').forEach(c=>c.hidden=!(f==='all'||c.dataset.k===f)); cards.scrollTo({left:0});}));
+$('#c-prev').onclick=()=>cards.scrollBy({left:-940});
+$('#c-next').onclick=()=>cards.scrollBy({left:940});
+
+// Substack signup (prototype: no data is sent)
+$('#sform').addEventListener('submit',e=>{e.preventDefault(); $('#s-note').textContent='Prototype: this would send you to Substack to confirm your subscription.';});
+
+// Cookie banner
+const ck=$('#cookie'); let choice=null; try{choice=localStorage.getItem('relay-cookies');}catch(e){}
+const openCk=()=>{ck.hidden=false; requestAnimationFrame(()=>ck.classList.add('show'));};
+if(!choice) setTimeout(openCk,1200);
+ck.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('relay-cookies',b.dataset.c);}catch(e){} ck.classList.remove('show'); setTimeout(()=>ck.hidden=true,400);}));
+$('#cookie-open').addEventListener('click',e=>{e.preventDefault(); openCk();});
+}
+
+// Patterns surface gauge: animate the mask with JS (CSS transitions inside <mask> don't repaint reliably)
+(()=>{ const gm=document.querySelector('.gauge .gm'); if(!gm) return; const pan=gm.closest('.panel'); let raf=0, state=false;
+  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  function run(){ cancelAnimationFrame(raf); const t0=performance.now()+800;
+    const f=now=>{ const k=Math.min(1,Math.max(0,(now-t0)/1600)); gm.setAttribute('stroke-dashoffset',(100*(1-ease(k))).toFixed(2)); if(k<1) raf=requestAnimationFrame(f); }; raf=requestAnimationFrame(f); }
+  new MutationObserver(()=>{ const on=pan.classList.contains('on'); if(on===state) return; state=on;
+    if(on) run(); else { cancelAnimationFrame(raf); gm.setAttribute('stroke-dashoffset','100'); } }).observe(pan,{attributes:true,attributeFilter:['class']});
+  if(pan.classList.contains('on')){ state=true; run(); } })();
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <clipPath id="lensClip" clipPathUnits="objectBoundingBox">
+    <path transform="scale(0.00265957,0.00274725)" d="M42.1455 87.6592C110.63 -10.3438 265.562 -34.3023 347.14 57.6582C385.639 105.658 389.986 192.919 332.01 275.896C272.961 360.405 136.858 390.762 60.1426 337.159C-16.5731 283.557 -16.9028 172.169 42.1455 87.6592Z"/>
+  </clipPath>
+  <filter id="refract" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+    <feImage id="dmap" x="0" y="0" width="1" height="1" result="map" preserveAspectRatio="none"/>
+    <feGaussianBlur in="map" stdDeviation="0.004" result="smooth"/>
+    <!-- colour bending: red, green and blue bend by slightly different amounts, so a soft fringe appears toward the rim only -->
+    <feDisplacementMap in="SourceGraphic" in2="smooth" scale="0.132" xChannelSelector="R" yChannelSelector="G" result="dr"/>
+    <feDisplacementMap in="SourceGraphic" in2="smooth" scale="0.11" xChannelSelector="R" yChannelSelector="G" result="dg"/>
+    <feDisplacementMap in="SourceGraphic" in2="smooth" scale="0.088" xChannelSelector="R" yChannelSelector="G" result="db"/>
+    <feColorMatrix in="dr" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+    <feColorMatrix in="dg" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+    <feColorMatrix in="db" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+    <feBlend in="r" in2="g" mode="screen" result="rg"/>
+    <feBlend in="rg" in2="b" mode="screen"/>
+  </filter>
+</svg>
+
+<script>
+{
+const hero=document.querySelector('.hero'), glass=document.getElementById('glass'), lens=document.getElementById('lens'), view=document.getElementById('view'), src=document.getElementById('content'), dmap=document.getElementById('dmap');
+const ZOOM=1.22;
+hero.querySelectorAll('#content a, .bar a').forEach((a,i)=>a.dataset.m=i);
+const clone=src.cloneNode(true); clone.removeAttribute('id'); clone.appendChild(hero.querySelector('.bar').cloneNode(true)); clone.querySelectorAll('a').forEach(a=>a.setAttribute('tabindex','-1'));
+view.appendChild(clone);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+if(fine) hero.classList.add('fine');
+let G=0, LW=0, LH=0, LX=0, LY=0, W=0, H=0, tx=0, ty=0, x=0, y=0, inside=false, t0=performance.now();
+
+function makeMap(size){
+  const c=document.createElement('canvas'); c.width=c.height=size; const g=c.getContext('2d'); const img=g.createImageData(size,size); const r0=size/2;
+  for(let j=0;j<size;j++)for(let i=0;i<size;i++){
+    const dx=(i-r0)/r0, dy=(j-r0)/r0, d=Math.sqrt(dx*dx+dy*dy), k=(i+j*size)*4;
+    const e=Math.min(d,1), s=e*e*e*(e*(e*6-15)+10)*e; // smooth bend that grows toward the rim
+    img.data[k]=128-dx*s*127; img.data[k+1]=128-dy*s*127; img.data[k+2]=128; img.data[k+3]=255;
+  }
+  g.putImageData(img,0,0); return c.toDataURL();
+}
+// resting spot: usual height, on the right side, clear of the copy
+function rest(){ const h1=src.querySelector('h1').getBoundingClientRect(), hr=hero.getBoundingClientRect(); return {x:W-LW*.85, y:h1.top-hr.top+LH*.46-H*.02}; }
+function size(){
+  const hr=hero.getBoundingClientRect(); W=hr.width; H=hr.height;
+  G=glass.getBoundingClientRect().width; LW=G*376/1080; LH=G*364/1080; LX=G*481/1080; LY=G*133/1080;
+  clone.style.width=W+'px'; clone.style.height=H+'px';
+  if(!dmap.getAttribute('href')) dmap.setAttribute('href',makeMap(768));
+  const r=rest(); if(!inside){tx=r.x;ty=r.y;} if(!x&&!y){x=tx;y=ty;}
+}
+function place(){
+  // (x, y) is the centre of the lens opening
+  glass.style.transform=`translate(${x-LX-LW/2}px,${y-LY-LH/2}px)`;
+  clone.style.transformOrigin=`${x}px ${y}px`;
+  clone.style.transform=`translate(${LW/2-x}px,${LH/2-y}px) scale(${ZOOM})`;
+}
+// when nobody is using it, the glass floats: a slow, small bob to invite a first move
+let lastMove=-1e9, idle=1, bx=0, by=0;
+function tick(now){
+  const t=(now-t0)/1000;
+  if(!fine){ const r=rest(); tx=r.x+Math.sin(t*.35)*LW*.12; ty=r.y+Math.sin(t*.53)*LH*.1; }
+  const want=(!inside || now-lastMove>1800)?1:0; idle+=(want-idle)*.03;
+  x+=(tx-x)*.035; y+=(ty-y)*.035;
+  const ox=x, oy=y; x=ox+Math.sin(t*.7)*3*idle; y=oy+Math.sin(t*1.15)*7*idle;
+  place(); x=ox; y=oy; requestAnimationFrame(tick);
+}
+hero.addEventListener('pointermove',e=>{ if(!fine) return; const hr=hero.getBoundingClientRect(); inside=true; lastMove=performance.now(); tx=e.clientX-hr.left; ty=e.clientY-hr.top; });
+// hover states show inside the lens too
+hero.addEventListener('pointerover',e=>{const a=e.target.closest('[data-m]'); if(!a||clone.contains(a)) return; hero.querySelectorAll(`[data-m="${a.dataset.m}"]`).forEach(n=>n.classList.add('hv'));});
+hero.addEventListener('pointerout',e=>{const a=e.target.closest('[data-m]'); if(!a||clone.contains(a)) return; hero.querySelectorAll(`[data-m="${a.dataset.m}"]`).forEach(n=>n.classList.remove('hv'));});
+hero.addEventListener('pointerleave',()=>{ inside=false; const r=rest(); tx=r.x; ty=r.y; if(reduce){x=tx;y=ty;place();} });
+const ro=new ResizeObserver(()=>{size();place();}); ro.observe(hero);
+document.fonts.ready.then(()=>{size();place();});
+size(); place();
+if(!reduce) requestAnimationFrame(tick);
+// rotating audience word, mirrored in the lens copy
+const words=['Canadians','Parents','Renters','Students','Taxpayers','Seniors','Newcomers','Voters'];
+const ems=[...hero.querySelectorAll('h1 em')];
+const word=t=>`<span class="w">${[...t].map((c,i)=>`<span class="ch" style="--i:${i}">${c}</span>`).join('')}</span>`;
+ems.forEach(e=>{e.setAttribute('aria-label',words[0]); e.innerHTML=word(words[0]);});
+let w=0;
+function swap(){
+  w=(w+1)%words.length; const next=words[w];
+  ems.forEach(e=>{
+    const cur=e.querySelector('.w:not(.out)');
+    e.insertAdjacentHTML('beforeend',word(next)); const nw=e.lastElementChild; nw.classList.add('in'); e.setAttribute('aria-label',next);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ nw.classList.remove('in'); if(cur) cur.classList.add('out'); }));
+    setTimeout(()=>{ if(cur) cur.remove(); },900);
+  });
+}
+if(!reduce) setInterval(swap,3200);
+}
+</script>
+</body></html>
