@@ -174,14 +174,14 @@ dialog.modal{border:0;padding:0;width:712px;height:663px;max-width:none;max-heig
 dialog.modal::backdrop{background:rgba(14,37,69,.6)}
 dialog.modal[open]{animation:pop .32s cubic-bezier(.2,.7,.2,1)}
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
-.m-count{position:absolute;left:32px;top:28px;margin:0}
-.m-close{all:unset;position:absolute;right:24px;top:16px;font:400 20px var(--ui);cursor:pointer;padding:6px 8px}
-.m-obj{position:absolute;left:111px;top:22.5px;width:380px;height:380px;object-fit:contain}
+.m-count{position:absolute;left:32px;top:28px;margin:0;z-index:2}
+.m-close{all:unset;z-index:2;position:absolute;right:24px;top:16px;font:400 20px var(--ui);cursor:pointer;padding:6px 8px}
+.m-obj{position:absolute;left:0;top:0;width:520px;height:420px}
 .m-body{position:absolute;left:32px;top:386.5px;width:456px;display:flex;flex-direction:column;gap:24px;align-items:center}
 .m-txt{display:flex;flex-direction:column;gap:8px;align-items:center;width:100%}
 .m-body h3{margin:0;font:600 56px var(--ui);letter-spacing:-.04em;text-align:center}
 .m-sub{margin:0;font:500 15px var(--ui);color:var(--dorchid);text-align:center}
-.m-desc{margin:0;width:370px;font:300 17px/1.45 var(--serif);letter-spacing:-.02em}
+.m-desc{margin:0;width:370px;font:300 17px/1.45 var(--serif);letter-spacing:-.02em;text-align:center;text-wrap:balance}
 .m-body .btn{width:100%}
 .modal .swap{transition:opacity .2s}.modal.fade .swap{opacity:0}
 
@@ -519,7 +519,7 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
         <p class="ds" style="width:397px">Every conversation becomes one transcript, analysed for themes, emotional drivers, disagreement and differences between audiences.</p>
         <div class="phone" aria-label="Phone: replies coming in live">
           <p class="ph-s" style="left:28.43px;top:37.91px">LIVE</p><p class="ph-s" style="left:254.68px;top:37.91px">WAVE 03</p>
-          <div class="gauge"><svg width="202" height="202" viewBox="0 0 202 202" aria-hidden="true"><circle class="gm" cx="100.69" cy="100.69" r="96.66" fill="none" stroke="#E578D6" stroke-width="8.06" stroke-dasharray="0 100" pathLength="100" transform="translate(0 201.38) scale(1 -1)"/></svg></div>
+          <div class="gauge"><svg width="202" height="202" viewBox="0 0 202 202" aria-hidden="true"><circle class="gm" cx="100.69" cy="100.69" r="96.66" fill="none" stroke="#E578D6" stroke-width="8.06" stroke-dasharray="0 100" pathLength="100" transform="rotate(-90 100.69 100.69)"/></svg></div>
           <div style="left:103px;top:184.5px;width:125.5px;text-align:center"><p style="margin:0;font:600 40px/1 var(--ui);letter-spacing:-.04em" id="count">1,204</p><p class="ph-s" style="margin:2px 0 0">replies of 1,500</p></div>
           <p class="a" style="left:28.43px;top:379px;font:300 13.6px var(--serif);letter-spacing:-.02em;--d:2">Sentiment this week</p>
           <div class="wave"><img src="img/v1/wave.svg" alt="" width="274" height="52" style="width:270.5px;height:auto"></div>
@@ -542,7 +542,7 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
           <i class="sk a" style="top:304px;width:274.4px;--d:3"></i><i class="sk a" style="top:321.6px;width:152px;--d:4"></i>
           <i class="dot" style="top:416px"></i><p class="sec" style="top:410.4px">What to do next</p>
           <i class="sk a" style="top:440px;width:274.4px;--d:5"></i><i class="sk a" style="top:457.6px;width:274.4px;--d:6"></i><i class="sk a" style="top:475.2px;width:152px;--d:7"></i>
-          <div class="cta a" style="--d:9">Share the brief</div>
+          <a class="cta a" style="--d:9;text-decoration:none;cursor:pointer" href="mailto:?subject=Booking%20a%20call%20with%20Relay%20Strategies&amp;body=Hi%20Kyla%2C%0A%0AI%E2%80%99d%20like%20to%20book%20a%20call%20about%20a%20Text%20Snapshot.%0A">Book a call</a>
         </div>
         <div class="o" style="left:317px;top:148px;width:647px;height:647px"><img src="img/v1/compass.png" alt="An open compass"></div>
       </div>
@@ -658,10 +658,10 @@ const partners=[
  ['Advocacy','Groups + coalitions','Evidence your coalition can stand behind: what Canadians think about your issue, and the words that move them.','Plan your research →','megaphone','A pewter megaphone'],
  ['Associations','Members, in both official languages','Hear from your members in English and French, then take their own words to the people who decide.','Talk to a researcher →','flags','Desk flags of Canada and Quebec'],
  ['Public Affairs','Corporate + public affairs teams','Know how a decision will land before you make it public, with research that holds up when someone pushes back.','Book a briefing call →','penletter','A fountain pen on a sealed letter']];
-partners.forEach(p=>{const i=new Image(); i.src=`img/v1/${p[4]}.png`;});
+partners.forEach((p,k)=>{const i=new Image(); i.src=`img/v1/pm${k+1}.jpg`;});
 const rows=$('#rows'), modal=$('#modal'); let mi=0, opener=null;
 partners.forEach((p,i)=>{const li=document.createElement('li'); li.innerHTML=`<button aria-haspopup="dialog"><span class="l"><span class="n24 n">0${i+1}</span><span class="tt"><span class="t">${p[0]}</span><span class="d">${p[1]}</span></span></span><span class="a" aria-hidden="true">→</span></button>`; li.firstChild.addEventListener('click',e=>{opener=e.currentTarget; fill(i); modal.showModal();}); rows.appendChild(li);});
-function fill(i){mi=(i+5)%5; const p=partners[mi]; $('#m-count').textContent=`${mi+1} / 5`; $('#m-h').textContent=p[0]; $('#m-sub').textContent=p[1]; $('#m-desc').textContent=p[2]; $('#m-cta').textContent=p[3]; const im=$('#m-img'); im.src=`img/v1/${p[4]}.png`; im.alt=p[5];}
+function fill(i){mi=(i+5)%5; const p=partners[mi]; $('#m-count').textContent=`${mi+1} / 5`; $('#m-h').textContent=p[0]; $('#m-sub').textContent=p[1]; $('#m-desc').textContent=p[2]; $('#m-cta').textContent=p[3]; const im=$('#m-img'); im.src=`img/v1/pm${mi+1}.jpg`; im.alt=p[5];}
 function go(i){ if(reduce){fill(i);return;} modal.classList.add('fade'); setTimeout(()=>{fill(i); modal.classList.remove('fade');},180); }
 $('#m-close').onclick=()=>modal.close(); $('#m-prev').onclick=()=>go(mi-1); $('#m-next').onclick=()=>go(mi+1);
 $('#m-cta').addEventListener('click',e=>{e.preventDefault(); modal.close(); book.showModal();});
@@ -760,10 +760,10 @@ $('#cookie-open').addEventListener('click',e=>{e.preventDefault(); openCk();});
 }
 
 // Patterns surface gauge: a plain stroked ring (no mask, so zoom and Safari can't clip it).
-// Starts at 3 o'clock and fills counterclockwise; the 20% gap between 12 and 10:36 stays empty.
+// Fills clockwise from 12 o'clock in one sweep and stops at the ring's end (80%, like 1,204 of 1,500).
 (()=>{ const gm=document.querySelector('.gauge .gm'); if(!gm) return; const pan=gm.closest('.panel'); let raf=0, state=false;
   const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-  const da=p=>p<=25?`${p} 100`:p<=45?`25 100`:`25 20 ${p-45} 100`;
+  const da=p=>`${(p*.8).toFixed(2)} 100`; // clockwise from 12 o'clock, ending where the ring ends (80%)
   const set=p=>gm.setAttribute('stroke-dasharray',da(+p.toFixed(2)));
   function run(){ cancelAnimationFrame(raf); const t0=performance.now()+800;
     const f=now=>{ const k=Math.min(1,Math.max(0,(now-t0)/1600)); set(100*ease(k)); if(k<1) raf=requestAnimationFrame(f); }; raf=requestAnimationFrame(f); }
