@@ -842,8 +842,8 @@ function makeMap(size){
   }
   g.putImageData(img,0,0); return c.toDataURL();
 }
-// resting spot: usual height, on the right side, clear of the copy
-function rest(){ const h1=src.querySelector('h1').getBoundingClientRect(), hr=hero.getBoundingClientRect(); return {x:W-LW*.85, y:h1.top-hr.top+LH*.46-H*.02}; }
+// resting spot: top right, the lens tucked a little under the nav and a little off the right edge
+function rest(){ return {x:W-LW*.2, y:LH*.15}; }
 function size(){
   const hr=hero.getBoundingClientRect(); W=hr.width; H=hr.height;
   G=glass.getBoundingClientRect().width; LW=G*376/1080; LH=G*364/1080; LX=G*481/1080; LY=G*133/1080;
