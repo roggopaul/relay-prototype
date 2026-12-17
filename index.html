@@ -251,6 +251,9 @@ dialog.book[open]{animation:pop .32s cubic-bezier(.2,.7,.2,1)}
 .ph-q{font:300 24.8px/1.05 var(--serif);letter-spacing:-.02em;width:275px}
 .choice{width:83px;height:83px;display:grid;place-items:center;font:700 8.8px var(--ui);letter-spacing:-.04em}
 .choice img{position:absolute;inset:0}.choice span{position:relative}
+/* Sharp questions: the greeting is there from the start; the question arrives word by word */
+.phone .wq{opacity:0;transition:opacity .35s ease;transition-delay:calc(var(--k)*110ms + 650ms)}
+.panel.on .phone .wq{opacity:1}
 .ph-k{font:500 10.4px var(--ui);color:rgba(14,37,69,.55)}
 .ph-h{font:600 24px/1.1 var(--ui);letter-spacing:-.03em;width:264px}
 .pill{left:28.8px;width:274.4px;height:51.2px;border-radius:12.8px;background:var(--linen);display:flex;align-items:center;justify-content:space-between;padding:0 16.6px 0 19.2px;font:500 13.6px var(--ui)}
@@ -287,7 +290,7 @@ dialog.book[open]{animation:pop .32s cubic-bezier(.2,.7,.2,1)}
 .typing i{width:6px;height:6px;border-radius:3px;background:#765FCB;animation:blink 1.2s infinite}
 .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
 @keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
-.choice.tap{animation:tap 2.4s ease-in-out infinite 1.9s}
+.choice.tap{animation:tap 2.4s ease-in-out infinite 2.6s}
 @keyframes tap{0%,70%,100%{transform:none}80%{transform:scale(.92)}90%{transform:scale(1.04)}}
 @media(max-width:900px){.snap .pin{position:relative;top:0;height:auto;overflow-x:auto}.snap .stage{position:relative;top:0;transform:none!important}}
 
@@ -486,12 +489,12 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
         <p class="ds">Our researchers define the problem and the key questions, then build a custom interview guide.</p>
         <div class="phone" aria-label="Phone: the first question">
           <p class="ph-s" style="left:28.43px;top:37.91px">RELAY · TEXT SNAPSHOT</p><p class="ph-s" style="left:254.68px;top:37.91px">Q1 OF 3</p>
-          <p class="ph-q a" style="left:28.43px;top:106.61px;--d:0">Hi Sam.</p>
-          <p class="ph-q a" style="left:28.43px;top:142.15px;--d:1">How safe do you feel downtown after dark?</p>
-          <div class="choice a" style="left:28.43px;top:497.52px;--d:3"><img src="img/v1/safe.svg" alt=""><span>SAFE</span></div>
-          <div class="choice a" style="left:124.38px;top:497.52px;--d:4"><img src="img/v1/unsure.svg" alt=""><span>UNSURE</span></div>
-          <div class="choice a tap" style="left:220.33px;top:497.52px;--d:5"><img src="img/v1/unsafe.svg" alt=""><span>UNSAFE</span></div>
-          <p class="ph-s a" style="left:28.43px;top:610.05px;--d:6">Reply by text or tap</p>
+          <p class="ph-q" style="left:28.43px;top:106.61px">Hi Sam.</p>
+          <p class="ph-q" style="left:28.43px;top:142.15px" aria-label="How safe do you feel downtown after dark?"><span class="wq" style="--k:0">How</span> <span class="wq" style="--k:1">safe</span> <span class="wq" style="--k:2">do</span> <span class="wq" style="--k:3">you</span> <span class="wq" style="--k:4">feel</span> <span class="wq" style="--k:5">downtown</span> <span class="wq" style="--k:6">after</span> <span class="wq" style="--k:7">dark?</span></p>
+          <div class="choice a" style="left:28.43px;top:497.52px;--d:8"><img src="img/v1/safe.svg" alt=""><span>SAFE</span></div>
+          <div class="choice a" style="left:124.38px;top:497.52px;--d:9"><img src="img/v1/unsure.svg" alt=""><span>UNSURE</span></div>
+          <div class="choice a tap" style="left:220.33px;top:497.52px;--d:10"><img src="img/v1/unsafe.svg" alt=""><span>UNSAFE</span></div>
+          <p class="ph-s" style="left:28.43px;top:610.05px">Reply by text or tap</p>
         </div>
         <div class="o" style="left:311.7px;top:234.7px;width:576px;height:576px;transform:rotate(-18.88deg)"><img src="img/v1/pen.png" alt="A fountain pen"></div>
       </div>
