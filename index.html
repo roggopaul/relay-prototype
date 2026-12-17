@@ -329,14 +329,14 @@ dialog.book[open]{animation:pop .32s cubic-bezier(.2,.7,.2,1)}
 .viewall:hover{color:var(--dorchid)}
 .cards{position:absolute;left:0;top:calc(120px*var(--z));width:calc(100% / var(--z));zoom:var(--z);height:560px;display:flex;gap:40px;padding-left:max(80px,calc(50vw / var(--z) - 640px));overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
 .cards::-webkit-scrollbar{display:none}
-.card{position:relative;flex:none;width:900px;height:560px;border-radius:24px;overflow:hidden;background:#3B4A63;display:flex;align-items:flex-end;justify-content:space-between;padding:48px;text-decoration:none;color:var(--paper)}
+.card{position:relative;flex:none;width:900px;height:560px;border-radius:24px;overflow:hidden;background:#3B4A63;display:flex;align-items:flex-end;text-decoration:none;color:var(--paper)}
 .card[hidden]{display:none}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,37,69,0) 52.946%,rgba(14,37,69,.2) 67.063%,rgba(14,37,69,.72) 80.237%,rgba(14,37,69,.92) 100%)}
+.card .cbar{position:relative;z-index:1;width:100%;height:188px;padding:48px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(rgba(14,37,69,.38),rgba(14,37,69,.38)),rgba(201,190,182,.64);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
 .card:hover img{transform:scale(1.03)}
-.card .tx{position:relative;z-index:1;width:600px;display:flex;flex-direction:column;gap:14px;font-weight:500}
-.card small{font:500 13px var(--ui)}.card b{font:500 28px/1.1 var(--ui)}
-.card .go{position:relative;z-index:1;height:44px;padding:0 22px;border-radius:999px;background:var(--paper);color:var(--navy);display:flex;align-items:center;font:600 15px var(--ui);white-space:pre;transition:background .2s}
+.card .tx{position:relative;width:600px;display:flex;flex-direction:column;gap:14px;font-weight:500}
+.card small{font:500 13px var(--ui)}.card b{font:500 28px/1.1 var(--ui);max-width:401px}
+.card .go{position:relative;flex:none;height:44px;padding:0 22px;border-radius:999px;background:var(--paper);color:var(--navy);display:flex;align-items:center;font:600 15px var(--ui);white-space:pre;transition:background .2s}
 .card:hover .go{background:var(--orchid)}
 .c-arrows{position:absolute;left:1236px;top:720px;display:flex;gap:16px}
 .c-arrows button{all:unset;width:56px;height:56px;border-radius:28px;background:var(--linen);display:grid;place-items:center;font:600 26px var(--ui);color:var(--navy);cursor:pointer;transition:background .2s}
@@ -743,7 +743,7 @@ const posts=[
  ['Analysis · May 7','Are we snoozing on healthcare?','Read the analysis →','are-we-snoozing-on-healthcare','c4','analysis'],
  ['Analysis · Aug 14','Is Ford right? Are we all AI hypocrites?','Read the analysis →','is-ford-right-are-we-all-ai-hypocrites','c5','analysis']];
 const cards=$('#cards');
-cards.innerHTML=posts.map(p=>`<a class="card" data-k="${p[5]}" href="${base+p[3]}" target="_blank" rel="noopener"><img src="img/${p[4]}.jpg" alt="" loading="lazy"><span class="tx"><small>${p[0]}</small><b>${p[1]}</b></span><span class="go">${p[2]}</span></a>`).join('')+'<span style="flex:none;width:40px"></span>';
+cards.innerHTML=posts.map(p=>`<a class="card" data-k="${p[5]}" href="${base+p[3]}" target="_blank" rel="noopener"><img src="img/${p[4]}.jpg" alt="" loading="lazy"><span class="cbar"><span class="tx"><small>${p[0]}</small><b>${p[1]}</b></span><span class="go">${p[2]}</span></span></a>`).join('')+'<span style="flex:none;width:40px"></span>';
 document.querySelectorAll('#chips button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b)); const f=b.dataset.f; cards.querySelectorAll('.card').forEach(c=>c.hidden=!(f==='all'||c.dataset.k===f)); cards.scrollTo({left:0});}));
 $('#c-prev').onclick=()=>cards.scrollBy({left:-940});
 $('#c-next').onclick=()=>cards.scrollBy({left:940});
