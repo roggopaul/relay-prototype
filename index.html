@@ -29,7 +29,7 @@ section{scroll-margin-top:88px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* scroll progress: 10px pink bar on the right edge, fills top to bottom */
-.progress{position:fixed;right:0;top:0;width:10px;height:100%;background:var(--orchid);transform-origin:50% 0;transform:scaleY(0);z-index:70;pointer-events:none}
+.progress{position:fixed;right:max(0px,calc((100vw - var(--pw))/2));top:0;width:10px;height:100%;background:var(--orchid);transform-origin:50% 0;transform:scaleY(0);z-index:70;pointer-events:none}
 
 /* nav */
 nav{position:sticky;top:0;z-index:40;background:var(--navy);height:calc(88px*var(--z));border-bottom:1px solid rgba(14,37,69,.08);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
@@ -41,10 +41,12 @@ nav .right{display:flex;align-items:center;gap:20px}
 nav .lang{font:500 15px var(--ui);color:var(--slate)}
 nav .btn{width:205px}
 
+/* page is locked between 1280 and 1440 wide; wider screens get an orchid frame */
+html{background:var(--orchid);overflow-x:auto}body{width:var(--pw);margin:0 auto;position:relative;overflow-x:clip}
 </style>
 </head>
 <body>
-<script>(()=>{const f=()=>document.documentElement.style.setProperty("--z",Math.min(1,innerWidth/1440));f();addEventListener("resize",f);})();</script>
+<script>(()=>{const f=()=>{const pw=Math.max(1280,Math.min(innerWidth,1440));window.PW=pw;const r=document.documentElement.style;r.setProperty("--pw",pw+"px");r.setProperty("--z",pw/1440);};f();addEventListener("resize",f);})();</script>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <nav aria-label="Main">
@@ -73,7 +75,7 @@ h1 em .w.out .ch{opacity:0;transform:translateY(-.14em)}
 h1 .l1{white-space:nowrap}
 
 /* the magnifier, with the lens opening (376 × 364 at 481, 133 in a 1080 image) filled by the refraction */
-.glass{position:absolute;left:0;top:0;width:var(--g);height:var(--g);--g:min(82.4vw,1186px);pointer-events:none;will-change:transform;z-index:6}
+.glass{position:absolute;left:0;top:0;width:var(--g);height:var(--g);--g:min(calc(var(--pw)*.824),1186px);pointer-events:none;will-change:transform;z-index:6}
 .lens{position:absolute;left:44.537%;top:12.315%;width:34.815%;height:33.704%;clip-path:url(#lensClip)}
 .view{position:absolute;inset:0;background:var(--linen);filter:url(#refract);overflow:hidden}
 .view .content{pointer-events:none}
@@ -83,7 +85,7 @@ h1 .l1{white-space:nowrap}
 
 .bar{position:absolute;left:0;right:0;top:calc(845px*var(--z));height:calc(96px*var(--z));display:grid;grid-template-columns:1070fr 370fr;z-index:4}
 .bar a{display:flex;align-items:center;text-decoration:none;transition:background .2s}
-.bar .sub{background:var(--orchid);color:var(--navy);padding-left:max(0px,calc(50vw - 720px*var(--z)) + 81px*var(--z));font:600 calc(24px*var(--z)) var(--ui);letter-spacing:-.04em}
+.bar .sub{background:var(--orchid);color:var(--navy);padding-left:max(0px,calc(calc(var(--pw)/2) - 720px*var(--z)) + 81px*var(--z));font:600 calc(24px*var(--z)) var(--ui);letter-spacing:-.04em}
 .bar .sub:hover,.bar .sub.hv{background:var(--navy);color:var(--orchid)}
 .bar .down{background:var(--navy);justify-content:center}.bar .down svg{zoom:var(--z)}
 .bar .down path{stroke:var(--orchid);transition:stroke .2s}
@@ -347,7 +349,7 @@ dialog.book[open]{animation:pop .32s cubic-bezier(.2,.7,.2,1)}
 .chips button:hover{background:#E9E1D6}.chips button[aria-pressed="true"]:hover{background:var(--navy)}
 .viewall{position:absolute;left:1250px;top:57px;font:500 16px var(--ui);text-decoration:none;white-space:pre}
 .viewall:hover{color:var(--dorchid)}
-.cards{position:absolute;left:0;top:calc(120px*var(--z));width:calc(100% / var(--z));zoom:var(--z);height:560px;display:flex;gap:40px;padding-left:max(80px,calc(50vw / var(--z) - 640px));overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
+.cards{position:absolute;left:0;top:calc(120px*var(--z));width:calc(100% / var(--z));zoom:var(--z);height:560px;display:flex;gap:40px;padding-left:max(80px,calc(calc(var(--pw)/2) / var(--z) - 640px));overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
 .cards::-webkit-scrollbar{display:none}
 .card{position:relative;flex:none;width:900px;height:560px;border-radius:24px;overflow:hidden;background:#3B4A63;display:flex;align-items:flex-end;text-decoration:none;color:var(--paper)}
 .card[hidden]{display:none}
@@ -396,7 +398,7 @@ footer .legal a{text-decoration:none}footer .legal a:hover{color:var(--orchid)}
 footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
 
 /* Cookie banner */
-.cookie{position:fixed;left:24px;bottom:24px;width:min(420px,calc(100vw - 48px));background:var(--paper);color:var(--navy);border-radius:24px;box-shadow:0 16px 48px rgba(14,37,69,.18);padding:28px 32px;z-index:60;transform:translateY(20px);opacity:0;transition:transform .4s cubic-bezier(.2,.7,.2,1),opacity .4s ease}
+.cookie{position:fixed;left:calc(max(0px,(100vw - var(--pw))/2) + 24px);bottom:24px;width:min(420px,calc(100vw - 48px));background:var(--paper);color:var(--navy);border-radius:24px;box-shadow:0 16px 48px rgba(14,37,69,.18);padding:28px 32px;z-index:60;transform:translateY(20px);opacity:0;transition:transform .4s cubic-bezier(.2,.7,.2,1),opacity .4s ease}
 .cookie.show{transform:none;opacity:1}
 .cookie h4{font:600 20px var(--ui);letter-spacing:-.02em;margin:0 0 8px}.cookie p{font:300 15px/1.45 var(--serif);margin:0 0 18px}
 .cookie .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -726,14 +728,14 @@ const snap=$('#snapshot'), stage=$('#stage'), pin=$('#pin'), hp=$('#hprog'), pan
 let sc=1, travel=0;
 function sizeSnap(){
   if(!wide.matches){snap.style.height=''; panels.forEach(p=>p.classList.add('on')); return;}
-  const z=Math.min(1,innerWidth/1440); sc=Math.min(z,innerHeight/1000); travel=7200*sc-innerWidth;
+  const z=PW/1440; sc=Math.min(z,innerHeight/1000); travel=7200*sc-PW;
   snap.style.height=(innerHeight+travel)+'px'; onSnap();
 }
 let counted=false;
 function onSnap(){
   if(!wide.matches) return;
   const r=snap.getBoundingClientRect(); const max=snap.offsetHeight-innerHeight; const p=Math.min(1,Math.max(0,-r.top/max));
-  stage.style.transform=`translate(${(innerWidth-1440*sc)/2*0-p*travel}px,-50%) scale(${sc})`;
+  stage.style.transform=`translate(${-p*travel}px,-50%) scale(${sc})`;
   hp.style.width=(20+p*80)+'%';
   const vis=r.top<innerHeight*.7 && r.bottom>innerHeight*.3;
   const step=Math.min(4,Math.round(p*4));
