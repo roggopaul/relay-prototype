@@ -42,7 +42,7 @@ nav .lang{font:500 15px var(--ui);color:var(--slate)}
 nav .btn{width:205px}
 
 /* page is locked between 1280 and 1440 wide; wider screens get a stone frame */
-html{background:#E6E5E0;overflow-x:auto}body{width:var(--pw);margin:0 auto;position:relative;overflow-x:clip}
+html{background:linear-gradient(to right,#E6E5E0 calc(50% - var(--pw)/2),var(--paper) 0,var(--paper) calc(50% + var(--pw)/2),#E6E5E0 0);overflow-x:auto}body{width:var(--pw);margin:0 auto;position:relative;overflow-x:clip}
 </style>
 </head>
 <body>
@@ -242,12 +242,14 @@ dialog.book[open]{animation:pop .32s cubic-bezier(.2,.7,.2,1)}
 .snap .pin{position:sticky;top:0;height:100vh;overflow:hidden}
 .snap .stage{position:absolute;left:0;top:50%;width:7200px;height:1000px;transform-origin:0 50%}
 .panel{position:absolute;top:0;width:1440px;height:1000px}
-.snap-h{position:absolute;left:54px;top:0;margin:0;color:var(--navy)}
-.panel .cnt{position:absolute;left:80px;top:120px;display:flex;gap:0}
-.panel .cnt span+span{font:500 13px var(--ui);color:rgba(14,37,69,.45);margin-left:2px;padding-top:6px}
+.snap-hd{position:absolute;left:0;top:50%;width:1440px;height:1000px;transform-origin:0 50%;z-index:3;pointer-events:none}
+.snap-h{position:absolute;left:54px;top:24px;margin:0;color:var(--navy)}
+@media(max-width:900px){.snap-hd{position:relative;top:0;height:auto;transform:none!important}.snap-hd .snap-h{position:relative}}
+.panel .cnt{position:absolute;left:80px;top:230px;display:flex;gap:0}
+.panel .cnt span+span{display:none;font:500 13px var(--ui);color:rgba(14,37,69,.45);margin-left:2px;padding-top:6px}
 .panel .lab{position:absolute;left:80px;top:280px;font:500 13px var(--ui);color:rgba(14,37,69,.6);margin:0;white-space:nowrap}
-.panel h3{position:absolute;left:74px;top:310px;margin:0;font:600 96px/.92 var(--ui);letter-spacing:-.05em;white-space:nowrap}
-.panel .ds{position:absolute;left:80px;top:540px;width:360px;margin:0;font:300 17px/1.5 var(--serif);letter-spacing:-.02em}
+.panel h3{position:absolute;left:74px;top:310px;margin:0;font:600 64px/.92 var(--ui);letter-spacing:-.05em;white-space:nowrap}
+.panel .ds{position:absolute;left:80px;top:450px;width:360px;margin:0;font:300 17px/1.5 var(--serif);letter-spacing:-.02em}
 .phone{position:absolute;left:800px;top:162.4px;width:332px;height:675.2px;background:var(--paper);border-radius:37.6px;overflow:hidden;box-shadow:0 9.6px 51.2px -12.8px rgba(0,0,0,.25),0 -9.6px 51.2px -12.8px rgba(255,255,255,.64),0 12.8px 25.6px -9.6px rgba(0,0,0,.25)}
 .phone>*{position:absolute;margin:0}
 .ph-s{font:400 8.8px var(--ui);letter-spacing:-.04em}
@@ -507,7 +509,6 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
   <div class="pin" id="pin">
     <div class="stage" id="stage">
       <div class="panel" style="left:0">
-        <h2 class="h96 snap-h" id="snap-h">Text Snapshot</h2>
         <div class="cnt"><span class="n24">01</span><span>/ 05</span></div>
         <p class="lab">Human-led research design</p><h3>Sharp<br>questions.</h3>
         <p class="ds">Our researchers define the problem and the key questions, then build a custom interview guide.</p>
@@ -594,7 +595,7 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
 <section class="big" id="big" aria-labelledby="big-h">
   <div class="in">
     <p class="lab">Human-led research design</p>
-    <h2 id="big-h">Big<br>Picture.</h2>
+    <h2 id="big-h">Text<br>Snapshot.</h2>
     <p class="ds">Hundreds of answers become one picture: what’s shared, and what divides.</p>
     <a class="btn pink" href="#book" data-book>Plan a Text Snapshot →</a>
     <div class="chart" id="chart" role="img" aria-label="Sample chart: better lighting 46%, more people around 31%, busier streets 14%, something else 9%">
