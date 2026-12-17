@@ -41,8 +41,8 @@ nav .right{display:flex;align-items:center;gap:20px}
 nav .lang{font:500 15px var(--ui);color:var(--slate)}
 nav .btn{width:205px}
 
-/* page is locked between 1280 and 1440 wide; wider screens get an orchid frame */
-html{background:var(--orchid);overflow-x:auto}body{width:var(--pw);margin:0 auto;position:relative;overflow-x:clip}
+/* page is locked between 1280 and 1440 wide; wider screens get a stone frame */
+html{background:#E6E5E0;overflow-x:auto}body{width:var(--pw);margin:0 auto;position:relative;overflow-x:clip}
 </style>
 </head>
 <body>
@@ -697,7 +697,7 @@ document.querySelectorAll('.svc').forEach(s=>{
   const a=s.querySelector('.hit'), h=s.querySelector('.hov'), box=s.parentElement;
   const home={x:parseFloat(h.style.left),y:parseFloat(h.style.top)}; let tx=home.x, ty=home.y, x=home.x, y=home.y, raf=0;
   const step=()=>{ x+=(tx-x)*.14; y+=(ty-y)*.14; h.style.left=x+'px'; h.style.top=y+'px'; raf=(Math.abs(tx-x)+Math.abs(ty-y)>.3)?requestAnimationFrame(step):0; };
-  const aim=e=>{ const r=box.getBoundingClientRect(), z=r.width/958; tx=(e.clientX-r.left)/z-164; ty=(e.clientY-r.top)/z-164; if(!raf) raf=requestAnimationFrame(step); };
+  const aim=e=>{ const r=box.getBoundingClientRect(), z=r.width/1280; tx=(e.clientX-r.left)/z-164; ty=(e.clientY-r.top)/z-164; if(!raf) raf=requestAnimationFrame(step); };
   a.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'){ aim(e); x=tx; y=ty; h.style.left=x+'px'; h.style.top=y+'px'; } s.classList.add('on'); });
   a.addEventListener('pointermove',e=>{ if(e.pointerType==='mouse') aim(e); });
   a.addEventListener('pointerleave',()=>{ s.classList.remove('on'); });
