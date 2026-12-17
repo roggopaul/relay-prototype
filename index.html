@@ -36,7 +36,7 @@ nav{position:sticky;top:0;z-index:40;background:var(--navy);height:calc(88px*var
 nav.hide{transform:translateY(-100%)}
 nav .in{display:flex;align-items:center;justify-content:space-between;height:88px;padding:0 80px}
 nav .links{display:flex;gap:36px;width:460px;white-space:nowrap;flex-shrink:0;font:500 15px var(--ui);color:var(--paper)}
-nav .links a{flex-shrink:0;text-decoration:none;transition:color .2s}nav .links a:hover{color:var(--orchid)}
+nav .links a{flex-shrink:0;text-decoration:none;transition:color .25s ease-out}nav .links a:hover,nav .links a.cur{color:var(--orchid)}
 nav .right{display:flex;align-items:center;gap:20px}
 nav .lang{font:500 15px var(--ui);color:var(--slate)}
 nav .btn{width:205px}
@@ -46,13 +46,13 @@ html{background:linear-gradient(to right,#E6E5E0 calc(50% - var(--pw)/2),var(--p
 </style>
 </head>
 <body>
-<script>(()=>{const f=()=>{const pw=Math.max(1280,Math.min(innerWidth,1440));window.PW=pw;const r=document.documentElement.style;r.setProperty("--pw",pw+"px");r.setProperty("--z",pw/1440);};f();addEventListener("resize",f);})();</script>
+<script>(()=>{const f=()=>{const pw=Math.max(1280,Math.min(innerWidth,1440));window.PW=pw;window.NAVH=88*pw/1440;const r=document.documentElement.style;r.setProperty("--navh",window.NAVH+"px");r.setProperty("--pw",pw+"px");r.setProperty("--z",pw/1440);};f();addEventListener("resize",f);})();</script>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <nav aria-label="Main">
   <div class="in">
     <a href="#top" aria-label="Relay home"><svg width="101" height="36" viewBox="0 0 101 36" fill="none" aria-hidden="true"><path d="M0 0H50.22L48.42 2.16H2.16V33.84H50.22L48.42 36H0V0Z" fill="#FBF9F6"/><path d="M52.3781 0H100.798V36H50.5781L52.3781 33.84H98.6381V2.16H50.5781L52.3781 0Z" fill="#FBF9F6"/><path d="M14.2404 26.14V10.012H19.9313C21.0372 10.012 22.0126 10.227 22.8574 10.6571C23.7022 11.0872 24.3627 11.6862 24.8388 12.4542C25.315 13.2069 25.5531 14.0824 25.5531 15.0808C25.5531 16.1406 25.2612 17.0776 24.6776 17.8917C24.0939 18.6904 23.3259 19.2818 22.3736 19.6658L26.1982 26.14H23.18L19.724 20.1726C19.6318 20.188 19.532 20.1957 19.4244 20.1957C19.3323 20.1957 19.2324 20.1957 19.1249 20.1957H16.9131V26.14H14.2404ZM16.9131 17.7304H20.0465C20.5688 17.7304 21.0296 17.6152 21.4289 17.3848C21.8436 17.1544 22.1739 16.8395 22.4196 16.4402C22.6808 16.0408 22.8113 15.5877 22.8113 15.0808C22.8113 14.3128 22.5348 13.683 21.9819 13.1915C21.4289 12.7 20.7147 12.4542 19.8392 12.4542H16.9131V17.7304ZM30.2928 26.14V10.012H40.2231V12.4542H32.9655V16.7397H39.3706V19.1358H32.9655V23.6978H40.2922V26.14H30.2928ZM45.2652 26.14V10.012H47.9379V23.6978H55.2416V26.14H45.2652ZM57.1602 26.14L63.5883 10.012H66.4223L72.8735 26.14H70.0395L68.4498 22.1771H61.5608L59.9941 26.14H57.1602ZM62.4594 19.804H67.5512L65.0168 13.3528L62.4594 19.804ZM79.7815 26.14V19.3662L74.0445 10.012H77.1089L81.1178 16.6706L85.1268 10.012H88.1911L82.4541 19.3432V26.14H79.7815Z" fill="#FBF9F6"/></svg></a>
-    <div class="links"><a href="#what">About</a><a href="#por">Survey Research</a><a href="#snapshot">Text Snapshot</a><a href="#rapid">Rapid IDIs</a><a href="#research">Articles</a></div>
+    <div class="links"><a href="#what">What we do</a><a href="#por">Survey Research</a><a href="#snapshot">Text Snapshot</a><a href="#rapid">Rapid IDIs</a><a href="#research">Reports</a></div>
     <div class="right"><span class="lang">EN · FR</span><a class="btn pink" href="#book" data-book>Book a Call</a></div>
   </div>
 </nav>
@@ -239,7 +239,7 @@ dialog.book[open]{animation:pop .32s cubic-bezier(.2,.7,.2,1)}
 
 /* Text Snapshot horizontal track */
 .snap{background:var(--linen);position:relative}
-.snap .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.snap .pin{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));overflow:hidden}
 .snap .stage{position:absolute;left:0;top:50%;width:7200px;height:1000px;transform-origin:0 50%}
 .panel{position:absolute;top:0;width:1440px;height:1000px}
 .snap-hd{position:absolute;left:0;top:50%;width:1440px;height:1000px;transform-origin:0 50%;z-index:3;pointer-events:none}
@@ -693,9 +693,12 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const prog=$('#progress');
 const onProg=()=>{const h=document.documentElement; prog.style.transform=`scaleY(${Math.min(1,h.scrollTop/(h.scrollHeight-innerHeight||1))})`;};
 addEventListener('scroll',onProg,{passive:true}); onProg();
-const nav=document.querySelector('nav'); let lastY=scrollY;
-addEventListener('scroll',()=>{const y=scrollY; if(Math.abs(y-lastY)<4) return; nav.classList.toggle('hide', y>lastY && y>120 && !document.querySelector('dialog[open]')); lastY=y;},{passive:true});
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>nav.classList.add('hide'),50)));
+const nav=document.querySelector('nav'); 
+// nav stays put; the link for the section you're in lights up
+const spy=[['what','what'],['who','what'],['por','por'],['snapshot','snapshot'],['big','snapshot'],['rapid','rapid'],['research','research'],['cards','research']].map(([id,l])=>[document.getElementById(id),nav.querySelector(`.links a[href="#${l}"]`)]).filter(x=>x[0]&&x[1]);
+const onSpy=()=>{const line=(window.NAVH||88)+innerHeight*.3; let cur=null; for(const [el,a] of spy){ if(el.getBoundingClientRect().top<=line) cur=a; }
+ nav.querySelectorAll('.links a').forEach(a=>a.classList.toggle('cur',a===cur));};
+addEventListener('scroll',onSpy,{passive:true}); addEventListener('resize',onSpy); onSpy();
 
 // entrance motion for [data-rv]
 {const els=[...document.querySelectorAll('[data-rv]')]; els.forEach(e=>e.classList.add('rv'));
@@ -767,13 +770,13 @@ const snap=$('#snapshot'), stage=$('#stage'), pin=$('#pin'), hp=$('#hprog'), pan
 let sc=1, travel=0;
 function sizeSnap(){
   if(!wide.matches){snap.style.height=''; panels.forEach(p=>p.classList.add('on')); return;}
-  const z=PW/1440; sc=Math.min(z,innerHeight/1000); travel=7200*sc-PW;
-  snap.style.height=(innerHeight+travel)+'px'; onSnap();
+  const z=PW/1440, av=innerHeight-NAVH; sc=Math.min(z,av/1000); travel=7200*sc-PW;
+  snap.style.height=(av+travel)+'px'; onSnap();
 }
 let counted=false;
 function onSnap(){
   if(!wide.matches) return;
-  const r=snap.getBoundingClientRect(); const max=snap.offsetHeight-innerHeight; const p=Math.min(1,Math.max(0,-r.top/max));
+  const r=snap.getBoundingClientRect(); const max=snap.offsetHeight-(innerHeight-NAVH); const p=Math.min(1,Math.max(0,(NAVH-r.top)/max));
   stage.style.transform=`translate(${-p*travel}px,-50%) scale(${sc})`;
   hp.style.width=(20+p*80)+'%';
   const vis=r.top<innerHeight*.7 && r.bottom>innerHeight*.3;
