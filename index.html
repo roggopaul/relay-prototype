@@ -56,7 +56,7 @@ nav .btn{width:205px}
 </nav>
 <style>
 .hero{position:relative;overflow:hidden;height:calc(941px*var(--z));background:var(--linen)}
-.hero.fine{cursor:none}
+
 .content{position:absolute;left:0;right:0;top:0;height:845px;width:1440px;margin:0 auto;zoom:var(--z)}
 .content .col{position:absolute;left:81px;top:0;width:990px;height:845px;padding:80px 0;display:flex;flex-direction:column;justify-content:center;gap:32px}
 .ghost{position:absolute;right:80px;top:195px;margin:0;text-align:right;font:600 104px/.92 var(--ui);letter-spacing:-.04em;color:rgba(14,37,69,.045);white-space:nowrap;pointer-events:none}
@@ -795,7 +795,11 @@ $('#cookie-open').addEventListener('click',e=>{e.preventDefault(); openCk();});
 const hero=document.querySelector('.hero'), glass=document.getElementById('glass'), lens=document.getElementById('lens'), view=document.getElementById('view'), src=document.getElementById('content'), dmap=document.getElementById('dmap');
 const ZOOM=1.22;
 hero.querySelectorAll('#content a, .bar a').forEach((a,i)=>a.dataset.m=i);
-const clone=src.cloneNode(true); clone.removeAttribute('id'); clone.appendChild(hero.querySelector('.bar').cloneNode(true)); clone.querySelectorAll('a').forEach(a=>a.setAttribute('tabindex','-1'));
+// the lens shows a copy of the hero: a plain wrapper (no zoom) holding the copied copy-block and bar,
+// so the copy lays out exactly like the real one at every window size
+const clone=document.createElement('div'); clone.style.cssText='position:absolute;left:0;top:0';
+const cc=src.cloneNode(true); cc.removeAttribute('id'); clone.appendChild(cc); clone.appendChild(hero.querySelector('.bar').cloneNode(true));
+clone.querySelectorAll('a').forEach(a=>a.setAttribute('tabindex','-1'));
 view.appendChild(clone);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -832,7 +836,7 @@ function tick(now){
   const t=(now-t0)/1000;
   if(!fine){ const r=rest(); tx=r.x+Math.sin(t*.35)*LW*.12; ty=r.y+Math.sin(t*.53)*LH*.1; }
   const want=(!inside || now-lastMove>1800)?1:0; idle+=(want-idle)*.03;
-  x+=(tx-x)*.035; y+=(ty-y)*.035;
+  x+=(tx-x)*.14; y+=(ty-y)*.14;
   const ox=x, oy=y; x=ox+Math.sin(t*.7)*3*idle; y=oy+Math.sin(t*1.15)*7*idle;
   place(); x=ox; y=oy; requestAnimationFrame(tick);
 }
