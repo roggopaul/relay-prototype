@@ -273,7 +273,7 @@ dialog.book[open]{animation:pop .32s cubic-bezier(.2,.7,.2,1)}
 .panel.on .phone .a{opacity:1;transform:none}
 .phone .sk.a{transform:scaleX(0)}.panel.on .phone .sk.a{transform:scaleX(1)}
 .gauge{left:65.15px;top:118.46px;width:201.4px;height:201.4px}
-.gauge .gm{stroke-dasharray:100 100}
+
 .wave{left:25.5px;top:422px;width:272px;height:58px;clip-path:inset(-8px 100% -8px -4px);transition:clip-path 1.4s cubic-bezier(.4,0,.2,1) 1.1s}
 .panel.on .wave{clip-path:inset(-8px -4px -8px -4px)}
 .typing{right:28.8px;top:388px;display:flex;gap:4px;padding:12px 14px;border-radius:16px 16px 0 16px;background:#E9E4F7}
@@ -519,7 +519,7 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
         <p class="ds" style="width:397px">Every conversation becomes one transcript, analysed for themes, emotional drivers, disagreement and differences between audiences.</p>
         <div class="phone" aria-label="Phone: replies coming in live">
           <p class="ph-s" style="left:28.43px;top:37.91px">LIVE</p><p class="ph-s" style="left:254.68px;top:37.91px">WAVE 03</p>
-          <div class="gauge"><svg width="202" height="202" viewBox="0 0 202 202" aria-hidden="true"><defs><mask id="gmask"><circle class="gm" stroke-dashoffset="100" cx="100.7" cy="100.7" r="96" fill="none" stroke="#fff" stroke-width="16" pathLength="100" transform="translate(0 201.4) scale(1 -1)"/></mask></defs><path d="M100.688 0C121.951 0 142.668 6.73146 159.87 19.2296C177.073 31.7278 189.877 49.351 196.447 69.5734C203.018 89.7959 203.018 111.579 196.447 131.802C189.877 152.024 177.073 169.647 159.87 182.146C142.668 194.644 121.951 201.375 100.688 201.375C79.4245 201.375 58.7071 194.644 41.5049 182.146C24.3027 169.647 11.4987 152.024 4.928 131.802C-1.64267 111.579 -1.64267 89.7959 4.928 69.5734L12.5888 72.0626C6.54375 90.6672 6.54375 110.708 12.5888 129.313C18.6338 147.917 30.4135 164.131 46.2395 175.629C62.0656 187.127 81.1255 193.32 100.688 193.32C120.25 193.32 139.31 187.127 155.136 175.629C170.962 164.131 182.741 147.917 188.786 129.313C194.831 110.708 194.831 90.6672 188.786 72.0625C182.741 53.4579 170.962 37.2446 155.136 25.7463C139.31 14.248 120.25 8.05501 100.688 8.05501V0Z" fill="#E578D6" mask="url(#gmask)"/></svg></div>
+          <div class="gauge"><svg width="202" height="202" viewBox="0 0 202 202" aria-hidden="true"><circle class="gm" cx="100.69" cy="100.69" r="96.66" fill="none" stroke="#E578D6" stroke-width="8.06" stroke-dasharray="0 100" pathLength="100" transform="translate(0 201.38) scale(1 -1)"/></svg></div>
           <div style="left:103px;top:184.5px;width:125.5px;text-align:center"><p style="margin:0;font:600 40px/1 var(--ui);letter-spacing:-.04em" id="count">1,204</p><p class="ph-s" style="margin:2px 0 0">replies of 1,500</p></div>
           <p class="a" style="left:28.43px;top:379px;font:300 13.6px var(--serif);letter-spacing:-.02em;--d:2">Sentiment this week</p>
           <div class="wave"><img src="img/v1/wave.svg" alt="" width="274" height="52" style="width:270.5px;height:auto"></div>
@@ -759,13 +759,16 @@ ck.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{try{loc
 $('#cookie-open').addEventListener('click',e=>{e.preventDefault(); openCk();});
 }
 
-// Patterns surface gauge: animate the mask with JS (CSS transitions inside <mask> don't repaint reliably)
+// Patterns surface gauge: a plain stroked ring (no mask, so zoom and Safari can't clip it).
+// Starts at 3 o'clock and fills counterclockwise; the 20% gap between 12 and 10:36 stays empty.
 (()=>{ const gm=document.querySelector('.gauge .gm'); if(!gm) return; const pan=gm.closest('.panel'); let raf=0, state=false;
   const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  const da=p=>p<=25?`${p} 100`:p<=45?`25 100`:`25 20 ${p-45} 100`;
+  const set=p=>gm.setAttribute('stroke-dasharray',da(+p.toFixed(2)));
   function run(){ cancelAnimationFrame(raf); const t0=performance.now()+800;
-    const f=now=>{ const k=Math.min(1,Math.max(0,(now-t0)/1600)); gm.setAttribute('stroke-dashoffset',(100*(1-ease(k))).toFixed(2)); if(k<1) raf=requestAnimationFrame(f); }; raf=requestAnimationFrame(f); }
+    const f=now=>{ const k=Math.min(1,Math.max(0,(now-t0)/1600)); set(100*ease(k)); if(k<1) raf=requestAnimationFrame(f); }; raf=requestAnimationFrame(f); }
   new MutationObserver(()=>{ const on=pan.classList.contains('on'); if(on===state) return; state=on;
-    if(on) run(); else { cancelAnimationFrame(raf); gm.setAttribute('stroke-dashoffset','100'); } }).observe(pan,{attributes:true,attributeFilter:['class']});
+    if(on) run(); else { cancelAnimationFrame(raf); set(0); } }).observe(pan,{attributes:true,attributeFilter:['class']});
   if(pan.classList.contains('on')){ state=true; run(); } })();
 </script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
