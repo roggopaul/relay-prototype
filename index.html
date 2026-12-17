@@ -254,6 +254,13 @@ dialog.book[open]{animation:pop .32s cubic-bezier(.2,.7,.2,1)}
 .ph-k{font:500 10.4px var(--ui);color:rgba(14,37,69,.55)}
 .ph-h{font:600 24px/1.1 var(--ui);letter-spacing:-.03em;width:264px}
 .pill{left:28.8px;width:274.4px;height:51.2px;border-radius:12.8px;background:var(--linen);display:flex;align-items:center;justify-content:space-between;padding:0 16.6px 0 19.2px;font:500 13.6px var(--ui)}
+.pill .rad{position:relative;width:22px;height:22px;flex:none}.pill .rad img{position:absolute;inset:0}
+/* Right people: the list is there from the start; each radial gets picked in turn and its row gives a small nudge */
+.pill .ck{opacity:0;transform:scale(.3);transition:opacity .2s ease,transform .45s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--d)*450ms + 650ms)}
+.panel.on .pill .ck{opacity:1;transform:none}
+.panel.on .pill.sel{animation:pick .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d)*450ms + 650ms)}
+@keyframes pick{0%{transform:none}40%{transform:scale(1.035)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.pill .ck{transition:none}.panel.on .pill.sel{animation:none}}
 .cta{left:28.8px;top:580.8px;width:274.4px;height:51.2px;border-radius:25.6px;background:var(--navy);color:var(--paper);display:grid;place-items:center;font:500 13.6px var(--ui)}
 .bub{left:28.43px;width:225px;min-height:54.5px;padding:10.66px 14.22px;font:300 12px/1.4 var(--serif);letter-spacing:-.02em;border-radius:16px 16px 16px 0;background:linear-gradient(180deg,#0E2545,#4B607E);color:var(--paper)}
 .bub.me{left:78.18px;border-radius:16px 16px 0 16px;background:linear-gradient(180deg,#C1B1FC -12.33%,#FBF9F6 147.95%);color:var(--navy)}
@@ -490,11 +497,11 @@ footer .lang{position:absolute;left:1300px;top:388px;font:500 13px var(--ui)}
         <div class="phone" aria-label="Phone: who we are hearing from">
           <p class="ph-k" style="left:28.8px;top:48px">Text Snapshot</p>
           <p class="ph-h" style="left:28.8px;top:73.6px">Who we’re hearing from</p>
-          <div class="pill a" style="top:168px;--d:0">Region<img src="img/v1/check.svg" alt="" width="22" height="22"></div>
-          <div class="pill a" style="top:232px;--d:1">Age group<img src="img/v1/check.svg" alt="" width="22" height="22"></div>
-          <div class="pill a" style="top:296px;--d:2">Past vote<img src="img/v1/check.svg" alt="" width="22" height="22"></div>
-          <div class="pill a" style="top:360px;--d:3">Renters and owners<img src="img/v1/check.svg" alt="" width="22" height="22"></div>
-          <div class="pill a" style="top:424px;--d:4">Language: EN or FR<img src="img/v1/uncheck.svg" alt="" width="22" height="22"></div>
+          <div class="pill sel" style="top:168px;--d:0">Region<span class="rad"><img src="img/v1/uncheck.svg" alt="" width="22" height="22"><img class="ck" src="img/v1/check.svg" alt="" width="22" height="22"></span></div>
+          <div class="pill sel" style="top:232px;--d:1">Age group<span class="rad"><img src="img/v1/uncheck.svg" alt="" width="22" height="22"><img class="ck" src="img/v1/check.svg" alt="" width="22" height="22"></span></div>
+          <div class="pill sel" style="top:296px;--d:2">Past vote<span class="rad"><img src="img/v1/uncheck.svg" alt="" width="22" height="22"><img class="ck" src="img/v1/check.svg" alt="" width="22" height="22"></span></div>
+          <div class="pill sel" style="top:360px;--d:3">Renters and owners<span class="rad"><img src="img/v1/uncheck.svg" alt="" width="22" height="22"><img class="ck" src="img/v1/check.svg" alt="" width="22" height="22"></span></div>
+          <div class="pill" style="top:424px;--d:4">Language: EN or FR<img src="img/v1/uncheck.svg" alt="" width="22" height="22"></div>
           <div class="cta a" style="--d:6">Invites going out by text</div>
         </div>
         <div class="o" style="left:301px;top:222px;width:576px;height:576px"><img src="img/v1/cardfile.png" alt="A rotary card file"></div>
